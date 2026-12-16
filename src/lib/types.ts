@@ -9,7 +9,7 @@ export const PROVIDERS = [
   "google",
   "mistral",
   "deepseek",
-  "groq",
+  "together",
 ] as const;
 export type Provider = (typeof PROVIDERS)[number];
 
@@ -29,6 +29,14 @@ export type QualityRequirement = (typeof QUALITY_REQUIREMENTS)[number];
 export type QualityTier = "frontier" | "good" | "budget";
 export type ModelSize = "flagship" | "mid" | "small";
 
+export interface LongContextPricing {
+  thresholdTokens: number;
+  inputPerM: number;
+  outputPerM: number;
+  cachedInputPerM: number | null;
+  cacheWritePerM: number | null;
+}
+
 /** Prices are USD per 1M tokens, copied from official pricing pages (see PRICING_SOURCES.md). */
 export interface ModelPrice {
   id: string;
@@ -41,8 +49,10 @@ export interface ModelPrice {
   cachedInputPerM: number | null;
   /** Price for cache writes, if billed separately; null if not applicable. */
   cacheWritePerM: number | null;
-  /** Batch discount as a fraction (0.5 = 50% off); null if no batch API. */
+  /** Batch (or off-peak deferrable) discount as a fraction (0.5 = 50% off); null if none. */
   batchDiscount: number | null;
+  /** Optional higher rate tier for prompts exceeding a token threshold (e.g. Haiku 5.5 > 100k). */
+  longContext?: LongContextPricing;
   sourceUrl: string;
   checkedAt: string; // YYYY-MM-DD
 }
