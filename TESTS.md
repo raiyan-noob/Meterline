@@ -15,4 +15,5 @@ Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs l
 | 7 | `src/lib/intake/__tests__/schema.test.ts` | Valid LLM JSON parses; inferred fields preserved | planned |
 | 8 | `src/lib/intake/__tests__/schema-invalid.test.ts` | Rejects negative tokens, unknown task type, shares > 1, missing fields | planned |
 | 9 | `src/lib/pricing/__tests__/catalog.test.ts` | 6 providers (flagship/mid/small; DeepSeek flagship+small), unique IDs, positive/consistent prices, source URLs & dates, lookup helpers | passing |
+| 10 | `src/lib/pricing/__tests__/tiers.test.ts` | Full 6 × 17 tier coverage with zero orphans, `meetsRequirement` matrix, within-provider monotonicity, task-specific tiering | passing |
 | 0 | `src/lib/__tests__/smoke.test.ts` | Setup smoke test (keeps CI green on Day 0; delete later) | passing |
