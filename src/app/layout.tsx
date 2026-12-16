@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "TokenTrim — find the cheaper LLM that does the same job",
+  title: "Meterline — find the cheaper LLM that does the same job",
   description:
     "Describe your LLM workload and get a sourced breakdown of cheaper models, caching, batch and routing savings. Free, no login.",
 };

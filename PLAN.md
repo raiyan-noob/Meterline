@@ -1,6 +1,6 @@
 # 5-Day Build Plan — LLM Cost Optimizer (Meterline Round 1)
 
-> Working name: **TokenTrim** (rename freely — naming is part of the test. Shortlist: TokenTrim, BillCut, Leaner, Downshift, PromptLedger).
+> Project name: **Meterline** (LLM Cost Optimizer).
 > Stack: Next.js (App Router) + TypeScript + Tailwind v4 + daisyUI · Supabase (Postgres) · Resend · Vercel.
 
 ## Assumptions (copy these into BUILD_LOG.md Day 1)

@@ -1,7 +1,7 @@
-# TokenTrim — find the cheaper LLM that does the same job
+# Meterline — find the cheaper LLM that does the same job
 
 > TODO (Day 5): 2–3 sentences on what you built and who it's for.
-> Draft: TokenTrim tells engineering leads at seed-to-Series-B startups exactly how much they're overspending on LLM APIs. Describe your workload in plain English and get a sourced, line-by-line breakdown of cheaper models, caching, batch and routing savings. No login.
+> Draft: Meterline tells engineering leads at seed-to-Series-B startups exactly how much they're overspending on LLM APIs. Describe your workload in plain English and get a sourced, line-by-line breakdown of cheaper models, caching, batch and routing savings. No login.
 
 **Live:** https://TODO.vercel.app · **Demo video:** TODO (Loom link)
 
@@ -36,7 +36,7 @@ Run `supabase/migrations/0001_init.sql` in the Supabase SQL editor (or `supabase
 | `SUPABASE_URL` | server | Supabase project URL |
 | `SUPABASE_SECRET_KEY` | server only | Server-side DB access (never exposed to client) |
 | `RESEND_API_KEY` | server only | Transactional email |
-| `EMAIL_FROM` | server | Verified sender, e.g. `TokenTrim <reports@yourdomain.com>` |
+| `EMAIL_FROM` | server | Verified sender, e.g. `Meterline <reports@yourdomain.com>` |
 | `INTAKE_LLM_API_KEY` | server only | Key for the plain-English intake model |
 | `INTAKE_LLM_MODEL` | server | Model id used for intake |
 | `AI_INTAKE_ENABLED` | server | `false` disables the LLM; manual form still works |

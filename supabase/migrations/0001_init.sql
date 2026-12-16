@@ -1,4 +1,4 @@
--- TokenTrim initial schema. Run in the Supabase SQL editor.
+-- Meterline initial schema. Run in the Supabase SQL editor.
 -- All access goes through server route handlers using the service role key.
 -- RLS is enabled with no policies, so the anon key can read/write nothing.
 
