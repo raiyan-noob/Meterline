@@ -14,5 +14,5 @@ Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs l
 | 6 | `src/lib/engine/__tests__/efficient.test.ts` | Already-optimal workload yields ~\$0 savings and "already efficient" band | planned |
 | 7 | `src/lib/intake/__tests__/schema.test.ts` | Valid LLM JSON parses; inferred fields preserved | planned |
 | 8 | `src/lib/intake/__tests__/schema-invalid.test.ts` | Rejects negative tokens, unknown task type, shares > 1, missing fields | planned |
-| 9 | `src/lib/pricing/__tests__/catalog.test.ts` | 6 providers × flagship/mid/small, all with source URL and positive prices | planned |
+| 9 | `src/lib/pricing/__tests__/catalog.test.ts` | 6 providers (flagship/mid/small; DeepSeek flagship+small), unique IDs, positive/consistent prices, source URLs & dates, lookup helpers | passing |
 | 0 | `src/lib/__tests__/smoke.test.ts` | Setup smoke test (keeps CI green on Day 0; delete later) | passing |
