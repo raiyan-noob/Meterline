@@ -1,0 +1,18 @@
+# Tests
+
+Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs lint, type-check and tests on every push to `main` (`.github/workflows/ci.yml`).
+
+> Update this table as tests are written. Minimum: 8 tests, ≥ 5 cost engine (incl. double-counting), ≥ 2 LLM output validation.
+
+| # | File | Covers | Status |
+|---|---|---|---|
+| 1 | `src/lib/engine/__tests__/baseline.test.ts` | Monthly cost = requests × (in·p_in + out·p_out) / 1M | planned |
+| 2 | `src/lib/engine/__tests__/downgrade.test.ts` | Picks cheapest model meeting quality tier for task type; "must stay frontier" never downgrades | planned |
+| 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Σ lever savings = baseline − final; no caching savings credited on a replaced model | planned |
+| 4 | `src/lib/engine/__tests__/caching.test.ts` | Cache read/write pricing on repeated prefix of the final model | planned |
+| 5 | `src/lib/engine/__tests__/batch.test.ts` | Batch discount only on deferrable share; none when provider has no batch | planned |
+| 6 | `src/lib/engine/__tests__/efficient.test.ts` | Already-optimal workload yields ~\$0 savings and "already efficient" band | planned |
+| 7 | `src/lib/intake/__tests__/schema.test.ts` | Valid LLM JSON parses; inferred fields preserved | planned |
+| 8 | `src/lib/intake/__tests__/schema-invalid.test.ts` | Rejects negative tokens, unknown task type, shares > 1, missing fields | planned |
+| 9 | `src/lib/pricing/__tests__/catalog.test.ts` | 6 providers × flagship/mid/small, all with source URL and positive prices | planned |
+| 0 | `src/lib/__tests__/smoke.test.ts` | Setup smoke test (keeps CI green on Day 0; delete later) | passing |

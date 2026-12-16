@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTrim — find the cheaper LLM that does the same job
 
-## Getting Started
+> TODO (Day 5): 2–3 sentences on what you built and who it's for.
+> Draft: TokenTrim tells engineering leads at seed-to-Series-B startups exactly how much they're overspending on LLM APIs. Describe your workload in plain English and get a sourced, line-by-line breakdown of cheaper models, caching, batch and routing savings. No login.
 
-First, run the development server:
+**Live:** https://TODO.vercel.app · **Demo video:** TODO (Loom link)
+
+## Screenshots
+
+<!-- TODO Day 5: add at least 3 -->
+| Landing + intake | Results | Share card (OG image) |
+|---|---|---|
+| ![intake](docs/screenshots/intake.png) | ![results](docs/screenshots/results.png) | ![og](docs/screenshots/og.png) |
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/<you>/<repo>.git
+cd <repo>
+npm install
+cp .env.example .env.local   # fill in values (see below)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `npm run lint` · `npm run typecheck` · `npm test` · `npm run build`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Database
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `supabase/migrations/0001_init.sql` in the Supabase SQL editor (or `supabase db push`).
 
-## Learn More
+### Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+| Name | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | public | Absolute URL for share links and OG images |
+| `SUPABASE_URL` | server | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | server only | Server-side DB access (never exposed to client) |
+| `RESEND_API_KEY` | server only | Transactional email |
+| `EMAIL_FROM` | server | Verified sender, e.g. `TokenTrim <reports@yourdomain.com>` |
+| `INTAKE_LLM_API_KEY` | server only | Key for the plain-English intake model |
+| `INTAKE_LLM_MODEL` | server | Model id used for intake |
+| `AI_INTAKE_ENABLED` | server | `false` disables the LLM; manual form still works |
+| `LLM_DAILY_CAP_USD` | server | Hard daily spend cap (default `4.50`, below the $5 limit) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Import the repo in Vercel, add the env vars above, deploy. CI runs on every push to `main`.
 
-## Deploy on Vercel
+## Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<!-- TODO: 5 real trade-offs, each "chose X over Y because Z; the cost of this choice is W". Candidates: -->
+1. TODO — e.g. Rate limiting in Postgres (Supabase RPC) instead of Redis/Upstash: one less service, slightly slower, fine at this volume.
+2. TODO — e.g. Engine runs on the client (instant preview) and on the server (source of truth for saved reports).
+3. TODO — e.g. Downgrade applied before caching/batch, so caching is never credited on a model we replace.
+4. TODO — e.g. Prices hard-coded in a typed, versioned catalog instead of scraped live.
+5. TODO — e.g. Email asked only after results; no auth at all.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Docs
+
+[ARCHITECTURE](ARCHITECTURE.md) · [BUILD_LOG](BUILD_LOG.md) · [RETRO](RETRO.md) · [TESTS](TESTS.md) · [PRICING_SOURCES](PRICING_SOURCES.md) · [MODEL_TIERS](MODEL_TIERS.md) · [PROMPTS](PROMPTS.md) · [GTM](GTM.md) · [UNIT_ECONOMICS](UNIT_ECONOMICS.md) · [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md) · [LANDING_COPY](LANDING_COPY.md) · [METRICS](METRICS.md) · [PLAN](PLAN.md)
