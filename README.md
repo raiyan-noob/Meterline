@@ -34,7 +34,7 @@ Run `supabase/migrations/0001_init.sql` in the Supabase SQL editor (or `supabase
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | public | Absolute URL for share links and OG images |
 | `SUPABASE_URL` | server | Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | server only | Server-side DB access (never exposed to client) |
+| `SUPABASE_SECRET_KEY` | server only | Server-side DB access (never exposed to client) |
 | `RESEND_API_KEY` | server only | Transactional email |
 | `EMAIL_FROM` | server | Verified sender, e.g. `TokenTrim <reports@yourdomain.com>` |
 | `INTAKE_LLM_API_KEY` | server only | Key for the plain-English intake model |
