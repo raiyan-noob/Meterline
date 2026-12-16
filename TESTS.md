@@ -8,6 +8,7 @@ Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs l
 |---|---|---|---|
 | 1 | `src/lib/engine/__tests__/baseline.test.ts` | Monthly cost = requests × (in·p_in + out·p_out) / 1M, zero-volume cases, Haiku 5.5 >100k long-context tier, unoptimised baseline isolation | passing |
 | 2 | `src/lib/engine/__tests__/downgrade.test.ts` | Picks cheapest eligible model for exact token mix, respects `frontier` requirement, keeps already-cheapest model, never increases spend | passing |
+| 11 | `src/lib/engine/__tests__/routing.test.ts` | Routes documented per-task easy share to provider's small model only when not downgraded; skips small models & zero volume | passing |
 | 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Σ lever savings = baseline − final; no caching savings credited on a replaced model | planned |
 | 4 | `src/lib/engine/__tests__/caching.test.ts` | Cache read/write pricing on repeated prefix of the final model | planned |
 | 5 | `src/lib/engine/__tests__/batch.test.ts` | Batch discount only on deferrable share; none when provider has no batch | planned |
