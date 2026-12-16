@@ -4,11 +4,28 @@
 > Assumption: Day 1 = 2026-12-16 (brief window start), deadline 2026-12-22 11:59 PM IST. Adjust dates if your release date differs.
 
 ## Day 1 — 2026-12-16
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+**Hours worked:** 3
+
+**Shipped today:**
+- Scaffolded the Next.js 16 + TypeScript + Tailwind v4 + daisyUI 5 + Vitest repo (`raiyan-noob/Meterline`), added GitHub Actions CI (`lint`, `typecheck`, `test`), and renamed all references cleanly to Meterline.
+- Provisioned Supabase (`meterline`, `us-east-1`), applied `supabase/migrations/0001_init.sql` (4 RLS-enabled tables + `hit_rate_limit` and `reserve_llm_budget` RPCs), created a sending-only Resend key, and live-tested the Google Gemini intake key (`gemini-3.5-flash-lite` with native `responseSchema` JSON output).
+- Researched and documented official prices for 17 active models across 6 providers (OpenAI, Anthropic, Google, Mistral, DeepSeek, Together AI) in `PRICING_SOURCES.md`, encoded `src/lib/pricing/catalog.ts`, and added `catalog.test.ts` (5 tests).
+- Placed all 17 models across all 6 task types (102 placements) in `MODEL_TIERS.md` and encoded `src/lib/pricing/tiers.ts` + `tiers.test.ts` (4 tests).
+- Pulled forward the first half of the pure cost engine (`src/lib/engine/types.ts`, `cost.ts` baseline + Haiku 5.5 >100k long-context tier, `levers/downgrade.ts`, and `levers/routing.ts` with documented per-task splits) with 15 engine tests (`25/25` tests passing).
+
+**Learned:**
+- Live-testing assumptions caught three real traps early: `gemini-2.5-flash` returns `404` for new API keys (switched to `gemini-3.5-flash-lite`); Together AI's 50% batch discount applies only to two audio ASR models while text LLMs run at standard rates (`batchDiscount: null`); DeepSeek's API serves only two active text models (`deepseek-v4-pro`, `deepseek-flash`), using 50% off-peak windows instead of a separate `/batches` endpoint.
+- Scoring downgrades against each line's exact input/output token mix changes which model wins (`gpt-6-luna` wins input-heavy classification; `Qwen/Qwen3.5-9B` wins output-heavy).
+- Supabase's current API keys use `SUPABASE_SECRET_KEY` (`sb_secret_...`), and revoking RPC `EXECUTE` from `public, anon, authenticated` still permits `service_role`.
+
+**Stuck on:**
+- Hit `404` on `gemini-2.5-flash` for a new API key before switching to `gemini-3.5-flash-lite`.
+- Provider pricing pages (`openai.com`, `claude.com`, `mistral.ai`, `gemini.google`) lead with consumer/team seat plans rather than per-token API rates, requiring cross-checking each provider's developer docs to confirm exact API model IDs, cache-write rules, and batch discounts.
+- Early setup snags with Next.js 16 + Vitest: `tsc --noEmit` failed on generated `LayoutProps` until `next typegen` was prepended to `typecheck`, and `vitest` required bumping `@types/node` to v22.
+
+**Tomorrow:**
+- Finish the rest of the cost engine: caching lever, batch lever, `calculate()` composer, no-double-count tests, top-3 recommendations & plain reasons, summary + savings bands, and sync `TESTS.md` + `ARCHITECTURE.md`.
+- Start the workload input flow: build the multi-line workload form with `localStorage` persistence across reloads and a live client-side cost preview.
 
 ## Day 2 — 2026-12-17
 **Hours worked:** X
