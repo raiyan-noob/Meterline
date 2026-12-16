@@ -6,7 +6,7 @@ Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs l
 
 | # | File | Covers | Status |
 |---|---|---|---|
-| 1 | `src/lib/engine/__tests__/baseline.test.ts` | Monthly cost = requests × (in·p_in + out·p_out) / 1M | planned |
+| 1 | `src/lib/engine/__tests__/baseline.test.ts` | Monthly cost = requests × (in·p_in + out·p_out) / 1M, zero-volume cases, Haiku 5.5 >100k long-context tier, unoptimised baseline isolation | passing |
 | 2 | `src/lib/engine/__tests__/downgrade.test.ts` | Picks cheapest model meeting quality tier for task type; "must stay frontier" never downgrades | planned |
 | 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Σ lever savings = baseline − final; no caching savings credited on a replaced model | planned |
 | 4 | `src/lib/engine/__tests__/caching.test.ts` | Cache read/write pricing on repeated prefix of the final model | planned |
