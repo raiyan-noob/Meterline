@@ -13,7 +13,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typ
 
 ## Automated test suite
 
-Current status: **14 test files, 60 passing tests**.
+Current status: **15 test files, 63 passing tests**.
 
 ### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
 
@@ -43,3 +43,4 @@ Current status: **14 test files, 60 passing tests**.
 | 12 | `src/hooks/__tests__/useWorkload.test.ts` | 3 | `localStorage` workload serialization round-trip (with `inferred` markers) and safe Zod rejection of corrupt JSON, invalid bounds, and unknown catalog models | passing |
 | 13 | `src/lib/intake/__tests__/schema.test.ts` | 4 | Valid multi-line LLM JSON, `inferred` preservation & deduplication, Markdown-fenced (` ```json ` / ` ``` `) JSON, `modelId: null`, and empty-lines non-LLM responses | passing |
 | 14 | `src/lib/intake/__tests__/schema-invalid.test.ts` | 5 | Rejects negative/fractional tokens & requests, unknown task/quality/inferred enums, shares outside `0..1`, missing fields, hallucinated model IDs, and garbage/empty/non-object payloads without throwing | passing |
+| 15 | `src/lib/server/__tests__/helpers.test.ts` | 3 | Client IP header precedence & length sanitization, `$5/day` hard LLM spend-cap clamping, and positive integer env parsing | passing |
