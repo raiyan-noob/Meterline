@@ -69,7 +69,7 @@ Because every self-serve lever takes the previous lever's `after` cost as its `b
 
 ## Bounding LLM cost and latency
 
-- Max input 2,000 chars; `max_output_tokens` capped (~800).
+- Max input 2,000 chars; `maxOutputTokens` capped at 1,200 (`$0.005` conservative reservation per call on `gemini-3.5-flash-lite`).
 - Rate limit: 5 intake calls / IP / hour (Postgres function, atomic).
 - Daily cap: estimated cost per call logged in `llm_usage`; requests refused once `LLM_DAILY_CAP_USD` (4.50) is reached → manual form. Plus a provider-side budget limit as a second line of defence.
 - 8 s timeout via `AbortController`; one call per request, no retries loops.
