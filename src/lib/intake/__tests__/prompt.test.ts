@@ -13,7 +13,7 @@ describe("intake system prompt and response schema", () => {
   it("injects every catalog model id and leaves no template placeholders", () => {
     const prompt = buildIntakeSystemPrompt();
 
-    expect(INTAKE_PROMPT_VERSION).toBe("v1");
+    expect(INTAKE_PROMPT_VERSION).toBe("v2");
     expect(prompt).not.toContain("{{");
     expect(prompt).not.toContain("}}");
 

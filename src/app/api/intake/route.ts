@@ -164,6 +164,7 @@ export async function POST(request: Request): Promise<Response> {
           generationConfig: {
             temperature: 0.1,
             maxOutputTokens: 1200,
+            thinkingConfig: { thinkingLevel: "MINIMAL" },
             responseMimeType: "application/json",
             responseSchema: INTAKE_RESPONSE_JSON_SCHEMA,
           },

@@ -237,6 +237,9 @@ describe("POST /api/intake", () => {
     const sentBody = JSON.parse(String(init?.body));
     expect(sentBody.generationConfig.responseMimeType).toBe("application/json");
     expect(sentBody.generationConfig.responseSchema).toBeDefined();
+    expect(sentBody.generationConfig.thinkingConfig).toEqual({
+      thinkingLevel: "MINIMAL",
+    });
     expect(init?.signal).toBeInstanceOf(AbortSignal);
   });
 });
