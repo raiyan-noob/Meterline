@@ -13,7 +13,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typ
 
 ## Automated test suite
 
-Current status: **11 test files, 48 passing tests** (plus 2 LLM intake schema validation suites scheduled for Day 3).
+Current status: **12 test files, 51 passing tests** (plus 2 LLM intake schema validation suites scheduled for Day 3).
 
 ### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
 
@@ -40,5 +40,6 @@ Current status: **11 test files, 48 passing tests** (plus 2 LLM intake schema va
 | # | File | Tests | What it covers | Status |
 |---|---|---:|---|---|
 | 11 | `src/lib/__tests__/smoke.test.ts` | 1 | `WorkloadLineSchema` baseline Zod validation | passing |
-| 12 | `src/lib/intake/__tests__/schema.test.ts` | — | Valid LLM JSON (including markdown-fenced JSON) parses cleanly and preserves `inferred` field markers | planned (Day 3) |
-| 13 | `src/lib/intake/__tests__/schema-invalid.test.ts` | — | Rejects negative token counts, unknown task types, shares outside `0..1`, and malformed/missing fields | planned (Day 3) |
+| 12 | `src/hooks/__tests__/useWorkload.test.ts` | 3 | `localStorage` workload serialization round-trip (with `inferred` markers) and safe Zod rejection of corrupt JSON, invalid bounds, and unknown catalog models | passing |
+| 13 | `src/lib/intake/__tests__/schema.test.ts` | — | Valid LLM JSON (including markdown-fenced JSON) parses cleanly and preserves `inferred` field markers | planned (Day 3) |
+| 14 | `src/lib/intake/__tests__/schema-invalid.test.ts` | — | Rejects negative token counts, unknown task types, shares outside `0..1`, and malformed/missing fields | planned (Day 3) |
