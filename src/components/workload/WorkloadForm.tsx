@@ -1,5 +1,6 @@
 "use client";
 
+import { CostPreview } from "@/components/workload/CostPreview";
 import {
   WorkloadLineCard,
   type LineFieldErrors,
@@ -9,7 +10,12 @@ import {
   useWorkload,
   type EditableWorkloadLine,
 } from "@/hooks/useWorkload";
-import { WorkloadLineSchema, type WorkloadLine } from "@/lib/intake/schema";
+import { calculate } from "@/lib/engine/calculate";
+import {
+  WorkloadLineSchema,
+  WorkloadSchema,
+  type WorkloadLine,
+} from "@/lib/intake/schema";
 
 function validateLine(line: EditableWorkloadLine): LineFieldErrors {
   const result = WorkloadLineSchema.safeParse(line);
@@ -48,6 +54,9 @@ export function WorkloadForm() {
   const hasErrors = Array.from(errorsByUid.values()).some(
     (errs) => Object.keys(errs).length > 0,
   );
+
+  const parsedWorkload = hasErrors ? null : WorkloadSchema.safeParse({ lines });
+  const preview = parsedWorkload?.success ? calculate(parsedWorkload.data) : null;
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-5">
@@ -102,6 +111,8 @@ export function WorkloadForm() {
           {lines.length} / {MAX_WORKLOAD_LINES} lines
         </span>
       </div>
+
+      <CostPreview report={preview} />
     </div>
   );
 }
