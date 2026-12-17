@@ -9,7 +9,7 @@ Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs l
 | 1 | `src/lib/engine/__tests__/baseline.test.ts` | Monthly cost = requests × (in·p_in + out·p_out) / 1M, zero-volume cases, Haiku 5.5 >100k long-context tier, unoptimised baseline isolation | passing |
 | 2 | `src/lib/engine/__tests__/downgrade.test.ts` | Picks cheapest eligible model for exact token mix, respects `frontier` requirement, keeps already-cheapest model, never increases spend | passing |
 | 11 | `src/lib/engine/__tests__/routing.test.ts` | Routes documented per-task easy share to provider's small model only when not downgraded; skips small models & zero volume | passing |
-| 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Σ lever savings = baseline − final; no caching savings credited on a replaced model | planned |
+| 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Strict lever chaining & exact Σ lever savings = baseline − final across multi-line workloads, zero phantom caching on replaced models, downgrade/routing mutual exclusion, committed capacity kept separate | passing |
 | 4 | `src/lib/engine/__tests__/caching.test.ts` | Cache read pricing, Anthropic 10-request write amortisation, models without caching, low-volume/zero-prefix guards, mixed routed traffic | passing |
 | 5 | `src/lib/engine/__tests__/batch.test.ts` | Partial deferrable share math, Together `batchDiscount: null` ($0), OpenAI stacking vs Mistral non-stacking after caching, DeepSeek Off-Peak | passing |
 | 6 | `src/lib/engine/__tests__/efficient.test.ts` | Already-optimal workload yields ~\$0 savings and "already efficient" band | planned |
