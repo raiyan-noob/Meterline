@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { CostPreview } from "@/components/workload/CostPreview";
+import { PlainEnglishIntake } from "@/components/workload/PlainEnglishIntake";
 import {
   WorkloadLineCard,
   type LineFieldErrors,
@@ -14,8 +16,10 @@ import { calculate } from "@/lib/engine/calculate";
 import {
   WorkloadLineSchema,
   WorkloadSchema,
+  type IntakeResponse,
   type WorkloadLine,
 } from "@/lib/intake/schema";
+import { mapIntakeLinesToWorkload } from "@/lib/intake/toWorkload";
 
 function validateLine(line: EditableWorkloadLine): LineFieldErrors {
   const result = WorkloadLineSchema.safeParse(line);
@@ -44,8 +48,17 @@ function validateLine(line: EditableWorkloadLine): LineFieldErrors {
   return fieldErrors;
 }
 
+interface ReviewState {
+  pending: boolean;
+  notes: string;
+  extractedCount: number;
+}
+
 export function WorkloadForm() {
-  const { lines, addLine, removeLine, updateLine, reset } = useWorkload();
+  const { lines, addLine, removeLine, updateLine, replaceLines, reset } =
+    useWorkload();
+  const [reviewState, setReviewState] = useState<ReviewState | null>(null);
+  const manualFormRef = useRef<HTMLDivElement | null>(null);
 
   const errorsByUid = new Map<string, LineFieldErrors>(
     lines.map((line) => [line.uid, validateLine(line)]),
@@ -56,63 +69,163 @@ export function WorkloadForm() {
   );
 
   const parsedWorkload = hasErrors ? null : WorkloadSchema.safeParse({ lines });
-  const preview = parsedWorkload?.success ? calculate(parsedWorkload.data) : null;
+  const preview =
+    !reviewState?.pending && parsedWorkload?.success
+      ? calculate(parsedWorkload.data)
+      : null;
+
+  function scrollToManualForm() {
+    manualFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function handleExtracted(result: IntakeResponse) {
+    const mapped = mapIntakeLinesToWorkload(result.lines);
+    if (mapped.length === 0) return;
+
+    replaceLines(mapped);
+    setReviewState({
+      pending: true,
+      notes: result.notes.trim(),
+      extractedCount: mapped.length,
+    });
+    scrollToManualForm();
+  }
+
+  function handleConfirmReview() {
+    if (hasErrors) return;
+    setReviewState((prev) => (prev ? { ...prev, pending: false } : null));
+  }
+
+  function handleReset() {
+    setReviewState(null);
+    reset();
+  }
+
+  const inferredCount = lines.reduce(
+    (sum, line) => sum + (line.inferred?.length ?? 0),
+    0,
+  );
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold">Your LLM workload</h2>
-          <p className="text-sm text-base-content/70">
-            Add one line per pipeline (for example, a live support bot plus a nightly tagging job). Changes save automatically.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={reset}
-        >
-          Reset defaults
-        </button>
-      </div>
+    <div className="w-full max-w-4xl mx-auto space-y-6">
+      <PlainEnglishIntake
+        onExtracted={handleExtracted}
+        onFocusManualForm={scrollToManualForm}
+      />
 
-      {hasErrors && (
-        <div role="alert" className="alert alert-error alert-soft text-sm">
-          <span>
-            Please fix the highlighted fields before calculating your full report.
+      <div ref={manualFormRef} className="space-y-5 scroll-mt-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-bold">Your LLM workload</h2>
+            <p className="text-sm text-base-content/70">
+              Add or edit one line per pipeline (for example, a live support bot plus a nightly tagging job). Changes save automatically.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={handleReset}
+          >
+            Reset defaults
+          </button>
+        </div>
+
+        {reviewState?.pending && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="alert alert-info alert-soft text-sm"
+          >
+            <div className="space-y-1.5 w-full">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-semibold">
+                  Review extracted workload ({reviewState.extractedCount}{" "}
+                  {reviewState.extractedCount === 1 ? "line" : "lines"})
+                </p>
+                {inferredCount > 0 && (
+                  <span className="badge badge-soft badge-warning badge-sm">
+                    {inferredCount}{" "}
+                    {inferredCount === 1 ? "inferred field" : "inferred fields"}
+                  </span>
+                )}
+              </div>
+              <p className="text-base-content/80">
+                Fields badged <span className="badge badge-soft badge-warning badge-xs">inferred</span>{" "}
+                were estimated from your description. Check them below, adjust anything that looks off, then confirm to view your savings.
+              </p>
+              {reviewState.notes && (
+                <p className="text-xs text-base-content/70">
+                  Note: {reviewState.notes}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {hasErrors && (
+          <div role="alert" className="alert alert-error alert-soft text-sm">
+            <span>
+              Please fix the highlighted fields before calculating your full report.
+            </span>
+          </div>
+        )}
+
+        <div className="space-y-4">
+          {lines.map((line, index) => (
+            <WorkloadLineCard
+              key={line.uid}
+              line={line}
+              index={index}
+              canRemove={lines.length > 1}
+              errors={errorsByUid.get(line.uid) ?? {}}
+              onChange={updateLine}
+              onRemove={removeLine}
+            />
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => addLine()}
+            disabled={lines.length >= MAX_WORKLOAD_LINES}
+          >
+            + Add workload line
+          </button>
+          <span className="text-xs text-base-content/60">
+            {lines.length} / {MAX_WORKLOAD_LINES} lines
           </span>
         </div>
-      )}
 
-      <div className="space-y-4">
-        {lines.map((line, index) => (
-          <WorkloadLineCard
-            key={line.uid}
-            line={line}
-            index={index}
-            canRemove={lines.length > 1}
-            errors={errorsByUid.get(line.uid) ?? {}}
-            onChange={updateLine}
-            onRemove={removeLine}
-          />
-        ))}
+        {reviewState?.pending ? (
+          <section
+            aria-label="Confirm extracted workload"
+            className="card bg-base-100 border border-primary/40 shadow-sm"
+          >
+            <div className="card-body flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5">
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold">
+                  Do these extracted numbers look right?
+                </h3>
+                <p className="text-sm text-base-content/70">
+                  Confirm once you&apos;ve reviewed the inferred fields above to reveal your cost breakdown.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleConfirmReview}
+                disabled={hasErrors}
+              >
+                Confirm workload &amp; preview savings
+              </button>
+            </div>
+          </section>
+        ) : (
+          <CostPreview report={preview} />
+        )}
       </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <button
-          type="button"
-          className="btn btn-outline btn-sm"
-          onClick={() => addLine()}
-          disabled={lines.length >= MAX_WORKLOAD_LINES}
-        >
-          + Add workload line
-        </button>
-        <span className="text-xs text-base-content/60">
-          {lines.length} / {MAX_WORKLOAD_LINES} lines
-        </span>
-      </div>
-
-      <CostPreview report={preview} />
     </div>
   );
 }

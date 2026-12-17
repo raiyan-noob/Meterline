@@ -13,7 +13,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typ
 
 ## Automated test suite
 
-Current status: **17 test files, 71 passing tests**.
+Current status: **18 test files, 74 passing tests**.
 
 ### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
 
@@ -44,5 +44,6 @@ Current status: **17 test files, 71 passing tests**.
 | 13 | `src/lib/intake/__tests__/schema.test.ts` | 4 | Valid multi-line LLM JSON, `inferred` preservation & deduplication, Markdown-fenced (` ```json ` / ` ``` `) JSON, `modelId: null`, and empty-lines non-LLM responses | passing |
 | 14 | `src/lib/intake/__tests__/schema-invalid.test.ts` | 5 | Rejects negative/fractional tokens & requests, unknown task/quality/inferred enums, shares outside `0..1`, missing fields, hallucinated model IDs, and garbage/empty/non-object payloads without throwing | passing |
 | 15 | `src/lib/intake/__tests__/prompt.test.ts` | 2 | Verifies `buildIntakeSystemPrompt()` injects every `MODEL_CATALOG` ID and enum with no leftover placeholders, and `INTAKE_RESPONSE_JSON_SCHEMA` stays in sync with catalog/Zod enums | passing |
-| 16 | `src/lib/server/__tests__/helpers.test.ts` | 3 | Client IP header precedence & length sanitization, `$5/day` hard LLM spend-cap clamping, and positive integer env parsing | passing |
-| 17 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
+| 16 | `src/lib/intake/__tests__/toWorkload.test.ts` | 3 | Maps validated `IntakeLine[]` into editable workload lines, filling fallback catalog model + `"modelId"` inferred marker when `modelId` is `null` | passing |
+| 17 | `src/lib/server/__tests__/helpers.test.ts` | 3 | Client IP header precedence & length sanitization, `$5/day` hard LLM spend-cap clamping, and positive integer env parsing | passing |
+| 18 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
