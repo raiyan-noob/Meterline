@@ -1,21 +1,44 @@
 # Tests
 
-Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs lint, type-check and tests on every push to `main` (`.github/workflows/ci.yml`).
+## How to run
 
-> Update this table as tests are written. Minimum: 8 tests, ≥ 5 cost engine (incl. double-counting), ≥ 2 LLM output validation.
+```bash
+npm test                                          # Run all unit tests once (Vitest)
+npx vitest run src/lib/engine/__tests__/no-double-count.test.ts  # Run a single test file
+npm run test:watch                                # Interactive watch mode
+npm run test:coverage                             # Run with V8 coverage over src/lib/**
+```
 
-| # | File | Covers | Status |
-|---|---|---|---|
-| 1 | `src/lib/engine/__tests__/baseline.test.ts` | Monthly cost = requests × (in·p_in + out·p_out) / 1M, zero-volume cases, Haiku 5.5 >100k long-context tier, unoptimised baseline isolation | passing |
-| 2 | `src/lib/engine/__tests__/downgrade.test.ts` | Picks cheapest eligible model for exact token mix, respects `frontier` requirement, keeps already-cheapest model, never increases spend | passing |
-| 11 | `src/lib/engine/__tests__/routing.test.ts` | Routes documented per-task easy share to provider's small model only when not downgraded; skips small models & zero volume | passing |
-| 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Strict lever chaining & exact Σ lever savings = baseline − final across multi-line workloads, zero phantom caching on replaced models, downgrade/routing mutual exclusion, committed capacity kept separate | passing |
-| 4 | `src/lib/engine/__tests__/caching.test.ts` | Cache read pricing, Anthropic 10-request write amortisation, models without caching, low-volume/zero-prefix guards, mixed routed traffic | passing |
-| 5 | `src/lib/engine/__tests__/batch.test.ts` | Partial deferrable share math, Together `batchDiscount: null` ($0), OpenAI stacking vs Mistral non-stacking after caching, DeepSeek Off-Peak | passing |
-| 12 | `src/lib/engine/__tests__/recommend.test.ts` | Top-3 eligible model comparison (with same-provider alternative & caching/batch trade-offs) and single-sentence reasons across all lever combinations | passing |
-| 6 | `src/lib/engine/__tests__/efficient.test.ts` | Already-optimal workload yields $0 + `efficient` band, small savings `<$50/mo`, exact `$50`/`$1,000` band boundaries, high-savings annual totals, zero-spend `NaN` safety | passing |
-| 7 | `src/lib/intake/__tests__/schema.test.ts` | Valid LLM JSON parses; inferred fields preserved | planned |
-| 8 | `src/lib/intake/__tests__/schema-invalid.test.ts` | Rejects negative tokens, unknown task type, shares > 1, missing fields | planned |
-| 9 | `src/lib/pricing/__tests__/catalog.test.ts` | 6 providers (flagship/mid/small; DeepSeek flagship+small), unique IDs, positive/consistent prices, source URLs & dates, lookup helpers | passing |
-| 10 | `src/lib/pricing/__tests__/tiers.test.ts` | Full 6 × 17 tier coverage with zero orphans, `meetsRequirement` matrix, within-provider monotonicity, task-specific tiering | passing |
-| 0 | `src/lib/__tests__/smoke.test.ts` | Setup smoke test (keeps CI green on Day 0; delete later) | passing |
+GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typecheck`, and `npm test` on every push and pull request to `main`.
+
+## Automated test suite
+
+Current status: **11 test files, 48 passing tests** (plus 2 LLM intake schema validation suites scheduled for Day 3).
+
+### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
+
+| # | File | Tests | What it covers | Status |
+|---|---|---:|---|---|
+| 1 | `src/lib/engine/__tests__/baseline.test.ts` | 5 | Hand-calculated `requests × (in·p_in + out·p_out) / 1M`, zero-volume edge cases, Claude Haiku 5.5 `> 100k` long-context step-up boundary, and isolation from caching/batch shares | passing |
+| 2 | `src/lib/engine/__tests__/downgrade.test.ts` | 5 | Cheapest eligible model for the line's exact input/output token mix, strict `frontier` tier enforcement, same-provider tie-breaking, already-cheapest no-op, and never recommending a cost increase | passing |
+| 3 | `src/lib/engine/__tests__/routing.test.ts` | 5 | Per-task `ROUTING_SPLIT` easy-traffic share to the provider's small model when not downgraded, skip-after-downgrade, skip-on-small-model, zero-volume guard, and rationale coverage | passing |
+| 4 | `src/lib/engine/__tests__/caching.test.ts` | 5 | Cached-read pricing, Anthropic 10-request 5m cache-write amortisation, models without caching (`$0`), `< 1,000` req/mo and `0%` prefix guards, and independent pricing across routed traffic splits | passing |
+| 5 | `src/lib/engine/__tests__/batch.test.ts` | 5 | Discount strictly on `batchableShare`, Together AI `batchDiscount: null` (`$0`), OpenAI confirmed batch+cache stacking vs. Mistral conservative non-stacking, and DeepSeek 50% Off-Peak messaging | passing |
+| 6 | `src/lib/engine/__tests__/no-double-count.test.ts` | 4 | Strict chaining (`lever[i].after === lever[i+1].before`) and exact `Σ lever.savings === baseline − final` across a 4-line mixed workload, zero phantom caching savings on replaced models, downgrade/routing mutual exclusion, and Meterline's 20% committed capacity kept separate | passing |
+| 7 | `src/lib/engine/__tests__/recommend.test.ts` | 4 | Top-3 sorted eligible model comparison (surfacing a same-provider option and missing caching/batch trade-offs) plus deterministic single-sentence plain-English reasons | passing |
+| 8 | `src/lib/engine/__tests__/efficient.test.ts` | 5 | Already-optimal workload returning `$0` savings + `"efficient"` band, small savings `< $50/mo`, exact `$50` and `$1,000` band boundaries, high-savings (`> $1,000/mo`) annual math, and zero-spend `NaN` safety | passing |
+
+### Pricing & quality tiers (`src/lib/pricing/__tests__/`) — 2 files, 9 tests
+
+| # | File | Tests | What it covers | Status |
+|---|---|---:|---|---|
+| 9 | `src/lib/pricing/__tests__/catalog.test.ts` | 5 | All 6 providers and size coverage (flagship/mid/small; DeepSeek flagship+small), unique IDs, positive & coherent prices/discounts, `https://` `sourceUrl` + ISO `checkedAt` dates, and lookup helpers | passing |
+| 10 | `src/lib/pricing/__tests__/tiers.test.ts` | 4 | Complete 6 × 17 per-task tier coverage with zero orphan IDs, full 9-case `meetsRequirement` matrix, within-provider monotonicity (`flagship >= mid >= small`), and task-specific tier differentiation | passing |
+
+### Workload & LLM intake validation (`src/lib/intake/__tests__/`)
+
+| # | File | Tests | What it covers | Status |
+|---|---|---:|---|---|
+| 11 | `src/lib/__tests__/smoke.test.ts` | 1 | `WorkloadLineSchema` baseline Zod validation | passing |
+| 12 | `src/lib/intake/__tests__/schema.test.ts` | — | Valid LLM JSON (including markdown-fenced JSON) parses cleanly and preserves `inferred` field markers | planned (Day 3) |
+| 13 | `src/lib/intake/__tests__/schema-invalid.test.ts` | — | Rejects negative token counts, unknown task types, shares outside `0..1`, and malformed/missing fields | planned (Day 3) |
