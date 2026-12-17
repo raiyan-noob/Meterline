@@ -12,6 +12,7 @@ Run everything: `npm test` (Vitest). Watch mode: `npm run test:watch`. CI runs l
 | 3 | `src/lib/engine/__tests__/no-double-count.test.ts` | Strict lever chaining & exact Σ lever savings = baseline − final across multi-line workloads, zero phantom caching on replaced models, downgrade/routing mutual exclusion, committed capacity kept separate | passing |
 | 4 | `src/lib/engine/__tests__/caching.test.ts` | Cache read pricing, Anthropic 10-request write amortisation, models without caching, low-volume/zero-prefix guards, mixed routed traffic | passing |
 | 5 | `src/lib/engine/__tests__/batch.test.ts` | Partial deferrable share math, Together `batchDiscount: null` ($0), OpenAI stacking vs Mistral non-stacking after caching, DeepSeek Off-Peak | passing |
+| 12 | `src/lib/engine/__tests__/recommend.test.ts` | Top-3 eligible model comparison (with same-provider alternative & caching/batch trade-offs) and single-sentence reasons across all lever combinations | passing |
 | 6 | `src/lib/engine/__tests__/efficient.test.ts` | Already-optimal workload yields ~\$0 savings and "already efficient" band | planned |
 | 7 | `src/lib/intake/__tests__/schema.test.ts` | Valid LLM JSON parses; inferred fields preserved | planned |
 | 8 | `src/lib/intake/__tests__/schema-invalid.test.ts` | Rejects negative tokens, unknown task type, shares > 1, missing fields | planned |

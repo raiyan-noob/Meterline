@@ -3,6 +3,7 @@ import { applyBatchLever } from "@/lib/engine/levers/batch";
 import { applyCachingLever } from "@/lib/engine/levers/caching";
 import { applyDowngradeLever } from "@/lib/engine/levers/downgrade";
 import { applyRoutingLever } from "@/lib/engine/levers/routing";
+import { buildLineReason, buildTopOptions } from "@/lib/engine/recommend";
 import type {
   CommittedCapacityResult,
   LeverResult,
@@ -49,14 +50,6 @@ function classifySavingsBand(monthlySavings: number): SavingsBand {
   if (monthlySavings < EFFICIENT_THRESHOLD_MONTHLY) return "efficient";
   if (monthlySavings > HIGH_SAVINGS_THRESHOLD_MONTHLY) return "high";
   return "normal";
-}
-
-function fallbackReason(levers: readonly LeverResult[]): string {
-  const applied = levers.filter((l) => l.applied);
-  if (applied.length === 0) {
-    return "Your current setup is already close to optimal for this workload.";
-  }
-  return applied[0].note;
 }
 
 /**
@@ -118,8 +111,16 @@ export function calculateLine(line: WorkloadLine): LineResult {
     monthlySavings,
     annualSavings: monthlySavings * 12,
     committedCapacity: calculateCommittedCapacity(optimisedCost.total),
-    topOptions: [],
-    reason: fallbackReason(levers),
+    topOptions: buildTopOptions(line, currentModel, finalModel, baselineCost),
+    reason: buildLineReason(
+      line,
+      currentModel,
+      finalModel,
+      routing.routedSmallModel,
+      baselineCost,
+      optimisedCost,
+      levers,
+    ),
   };
 }
 
