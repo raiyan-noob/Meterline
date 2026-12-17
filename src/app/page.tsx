@@ -1,20 +1,23 @@
-// Day 0 placeholder landing page. Real copy lives in LANDING_COPY.md.
+import { WorkloadForm } from "@/components/workload/WorkloadForm";
+
 export default function Home() {
   return (
-    <main className="hero min-h-screen bg-base-200">
-      <div className="hero-content text-center">
-        <div className="max-w-xl">
-          <h1 className="text-4xl font-bold sm:text-5xl">
-            You&apos;re probably overpaying for your LLM API.
-          </h1>
-          <p className="py-6 text-base-content/80">
-            Describe your workload in plain English. Get a sourced, line-by-line breakdown of
-            cheaper models, caching and batch savings. No login.
+    <main className="min-h-screen bg-base-200 px-4 py-10 sm:py-14">
+      <div className="max-w-4xl mx-auto space-y-10">
+        <header className="text-center max-w-2xl mx-auto space-y-3">
+          <p className="badge badge-primary badge-soft font-medium">
+            Meterline · Free LLM Cost Optimizer
           </p>
-          <button type="button" className="btn btn-primary" disabled>
-            Find my savings (coming soon)
-          </button>
-        </div>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+            Want the best deal for your daily LLM API usage?
+          </h1>
+          <p className="text-base text-base-content/80 sm:text-lg">
+            Describe your workload and get a sourced, line-by-line breakdown of
+            cheaper models, caching, batch, and routing savings. No login.
+          </p>
+        </header>
+
+        <WorkloadForm />
       </div>
     </main>
   );
