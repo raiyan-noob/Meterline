@@ -28,11 +28,29 @@
 - Start the workload input flow: build the multi-line workload form with `localStorage` persistence across reloads and a live client-side cost preview.
 
 ## Day 2 — 2026-12-17
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+**Hours worked:** 4
+
+**Shipped today:**
+- Finished the pure deterministic cost engine (`src/lib/engine/`): prompt caching lever (10-request Anthropic 5m write amortisation, `>= 1,000` req/mo threshold), batch/off-peak lever (per-provider `BATCH_STACKS_WITH_CACHING` stacking rules), `calculate()` composer in fixed `downgrade → routing → caching → batch` order (`ENGINE_VERSION = "1.0.0"`), no-double-count proof tests (`Σ lever.savings === baseline − final`), top-3 model comparison & plain-English reasons (`recommend.ts`), report totals & savings bands (`efficient` `< $50/mo`, `normal`, `high` `> $1,000/mo`) plus separate 20% committed capacity (`summary.ts`), and synced `ARCHITECTURE.md` + `TESTS.md`.
+- Pulled forward the workload form & live preview: `useWorkload` hook with debounced `localStorage` persistence and Zod-guarded hydration, accessible daisyUI multi-line `WorkloadForm` + `WorkloadLineCard`, and instant client-side `CostPreview`.
+- Built the full plain-English intake backend: `IntakeResponseSchema` + Markdown-fence-aware `parseIntakeResponse`, `server-only` Supabase admin, IP extraction, fail-closed `checkRateLimit`, and `$5/day`-clamped `reserveLlmBudget` helpers, dynamic catalog-injected `buildIntakeSystemPrompt()` + Gemini `responseSchema`, and `POST /api/intake` enforcing kill switch → `≤ 2,000` chars → hourly IP rate limit → daily spend cap → 8 s `AbortController` timeout → Zod validation.
+- Built `PlainEnglishIntake` UI with live character counter, `inferred`-field badges, explicit user confirmation step before showing estimates, and clean fallback alerts to the manual form; verified `AI_INTAKE_ENABLED=false` end-to-end locally (`18` test files, `74/74` tests passing).
+- Tested 8 messy plain-English inputs live against `gemini-3.5-flash-lite`, iterated the prompt from `v1` to `v2`, and logged every real breakage and verified fix in `PROMPTS.md`.
+
+**Learned:**
+- Live-testing messy inputs caught four real `v1` failures: a hallucinated `gemini-3.5-flash-lite` recommendation when the user asked for `"cheap"`, a 10× output-token slip (`4000` instead of `400` on RAG) caused by dense inline defaults, invented `10,000` monthly requests on vague descriptions, and 7.2–7.9 s latency dangerously close to our 8 s timeout.
+- `gemini-3.5-flash-lite` rejects `thinkingConfig: { thinkingBudget: 0 }` with `HTTP 400`, while `thinkingConfig: { thinkingLevel: "MINIMAL" }` passed 8/8 messy inputs and dropped typical latency to 1.8–3.0 s.
+- Under Next.js 16 `cacheComponents: true`, Route Handlers cannot export legacy `dynamic`/`runtime` configs; keeping the `AI_INTAKE_ENABLED` kill switch evaluated dynamically inside `/api/intake` avoids stale build-time flags.
+- Guarding `src/lib/server/*` with `import "server-only"` prevents accidental client-bundle leaks while per-test `vi.mock("server-only", () => ({}))` keeps Vitest working alongside client hook tests.
+
+**Stuck on:**
+- Vitest initially failed on `src/lib/server/__tests__/helpers.test.ts` because `server-only` throws outside Next.js's `react-server` condition; resolved cleanly by mocking `"server-only"` inside server unit tests.
+- React 19 ESLint `set-state-in-effect` flagged synchronous `localStorage` hydration in `useWorkload`; scheduling hydration via `queueMicrotask` cleared both the lint error and SSR hydration warnings.
+- Hit two transient upstream Gemini `HTTP 503` responses during the first live eval pass, confirming in practice why `/api/intake` must fail fast to the manual form instead of retrying in a loop.
+
+**Tomorrow:**
+- Build the report saving, sharing, and lead-capture flow: `POST /api/reports` with server-side `calculate()` recompute, public `/r/[id]` report page (strictly querying `reports`, never `leads`) with per-line breakdown, top-3 table, lazy-loaded Recharts lever chart, and savings-band messaging.
+- Add dynamic `opengraph-image.tsx` + `generateMetadata` + share buttons, wire `POST /api/leads` + Resend email delivery, deploy to Vercel, and begin real customer outreach/conversations.
 
 ## Day 3 — 2026-12-18
 **Hours worked:** X
