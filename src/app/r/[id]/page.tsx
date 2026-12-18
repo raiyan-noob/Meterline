@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeadlineStats } from "@/components/report/HeadlineStats";
+import { LeadCaptureForm } from "@/components/report/LeadCaptureForm";
 import { LeverChartSection } from "@/components/report/LeverChartSection";
 import { LineBreakdown } from "@/components/report/LineBreakdown";
 import { SavingsBandBanner } from "@/components/report/SavingsBandBanner";
@@ -133,6 +134,11 @@ async function ReportContent({
       />
 
       <LineBreakdown lines={report.result.lines} />
+
+      <LeadCaptureForm
+        reportId={report.id}
+        savingsBand={report.result.savingsBand}
+      />
     </div>
   );
 }
