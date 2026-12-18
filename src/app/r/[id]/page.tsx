@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { HeadlineStats } from "@/components/report/HeadlineStats";
 import { LeverChartSection } from "@/components/report/LeverChartSection";
 import { LineBreakdown } from "@/components/report/LineBreakdown";
+import { SavingsBandBanner } from "@/components/report/SavingsBandBanner";
 import { getReportById } from "@/lib/server/reports";
 
 function ReportLoadingShell() {
@@ -60,6 +61,8 @@ async function ReportContent({
       </header>
 
       <HeadlineStats result={report.result} />
+
+      <SavingsBandBanner result={report.result} />
 
       <LeverChartSection
         leverTotals={report.result.leverTotals}
