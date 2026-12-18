@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { CostPreview } from "@/components/workload/CostPreview";
 import { PlainEnglishIntake } from "@/components/workload/PlainEnglishIntake";
 import {
@@ -54,10 +55,15 @@ interface ReviewState {
   extractedCount: number;
 }
 
+type CreateReportResponse = { id: string } | { error?: string };
+
 export function WorkloadForm() {
+  const router = useRouter();
   const { lines, addLine, removeLine, updateLine, replaceLines, reset } =
     useWorkload();
   const [reviewState, setReviewState] = useState<ReviewState | null>(null);
+  const [submittingReport, setSubmittingReport] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const manualFormRef = useRef<HTMLDivElement | null>(null);
 
   const errorsByUid = new Map<string, LineFieldErrors>(
@@ -83,6 +89,7 @@ export function WorkloadForm() {
     if (mapped.length === 0) return;
 
     replaceLines(mapped);
+    setSubmitError(null);
     setReviewState({
       pending: true,
       notes: result.notes.trim(),
@@ -98,7 +105,52 @@ export function WorkloadForm() {
 
   function handleReset() {
     setReviewState(null);
+    setSubmitError(null);
     reset();
+  }
+
+  function handleUpdateLine(uid: string, patch: Partial<WorkloadLine>) {
+    if (submitError) setSubmitError(null);
+    updateLine(uid, patch);
+  }
+
+  async function handleCreateReport() {
+    if (submittingReport || hasErrors || !parsedWorkload?.success) return;
+
+    setSubmittingReport(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsedWorkload.data),
+      });
+
+      let payload: CreateReportResponse | null = null;
+      try {
+        payload = (await response.json()) as CreateReportResponse;
+      } catch {
+        payload = null;
+      }
+
+      if (!response.ok || !payload || !("id" in payload) || !payload.id) {
+        const message =
+          payload && "error" in payload && typeof payload.error === "string"
+            ? payload.error
+            : "Could not save your report right now. Please try again.";
+        setSubmitError(message);
+        setSubmittingReport(false);
+        return;
+      }
+
+      router.push(`/r/${encodeURIComponent(payload.id)}`);
+    } catch {
+      setSubmitError(
+        "Network error while generating your report. Please try again.",
+      );
+      setSubmittingReport(false);
+    }
   }
 
   const inferredCount = lines.reduce(
@@ -178,7 +230,7 @@ export function WorkloadForm() {
               index={index}
               canRemove={lines.length > 1}
               errors={errorsByUid.get(line.uid) ?? {}}
-              onChange={updateLine}
+              onChange={handleUpdateLine}
               onRemove={removeLine}
             />
           ))}
@@ -223,7 +275,50 @@ export function WorkloadForm() {
             </div>
           </section>
         ) : (
-          <CostPreview report={preview} />
+          <div className="space-y-4">
+            <CostPreview report={preview} />
+
+            <section
+              aria-label="Generate full report"
+              className="card bg-base-100 border border-primary/35 shadow-sm"
+            >
+              <div className="card-body gap-3 p-5">
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="alert alert-error alert-soft text-sm"
+                  >
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div className="space-y-0.5">
+                    <h3 className="text-base font-semibold">
+                      Ready for the full breakdown?
+                    </h3>
+                    <p className="text-xs text-base-content/70">
+                      Generates a permanent, shareable report with per-line
+                      top-3 model options and lever chart. Free, no login.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary shrink-0"
+                    onClick={handleCreateReport}
+                    disabled={hasErrors || submittingReport || !parsedWorkload?.success}
+                  >
+                    {submittingReport && (
+                      <span className="loading loading-spinner loading-xs" />
+                    )}
+                    {submittingReport
+                      ? "Generating report..."
+                      : "See my savings"}
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
         )}
       </div>
     </div>
