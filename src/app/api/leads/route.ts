@@ -1,10 +1,11 @@
 import { LeadInputSchema } from "@/lib/leads/schema";
+import { sendReportLinkEmail } from "@/lib/server/email";
 import {
   checkRateLimit,
   getClientIp,
   readPositiveIntEnv,
 } from "@/lib/server/rateLimit";
-import { getReportById } from "@/lib/server/reports";
+import { getReportById, type SavedReport } from "@/lib/server/reports";
 import { getSupabaseAdmin } from "@/lib/server/supabase";
 
 const DEFAULT_LEADS_RATE_LIMIT_PER_HOUR = 10;
@@ -74,23 +75,21 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     // 5. Verify reportId exists (if provided) to satisfy FK safely
-    let verifiedReportId: string | null = null;
+    let linkedReport: SavedReport | null = null;
     if (lead.reportId) {
       try {
-        const existingReport = await getReportById(lead.reportId);
-        if (existingReport) {
-          verifiedReportId = existingReport.id;
-        }
+        linkedReport = await getReportById(lead.reportId);
       } catch {
-        verifiedReportId = null;
+        linkedReport = null;
       }
     }
 
     // 6. Insert into private `leads` table (never joined into public `/r/[id]`)
+    const normalizedEmail = lead.email.toLowerCase();
     const supabase = getSupabaseAdmin();
     const { error } = await supabase.from("leads").insert({
-      report_id: verifiedReportId,
-      email: lead.email.toLowerCase(),
+      report_id: linkedReport?.id ?? null,
+      email: normalizedEmail,
       company: lead.company,
       role: lead.role,
       spend_band: lead.spendBand,
@@ -105,8 +104,23 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
+    // 7. Best-effort email with the report link — failure never loses the saved lead
+    let emailSent = false;
+    if (linkedReport) {
+      const emailResult = await sendReportLinkEmail({
+        to: normalizedEmail,
+        reportId: linkedReport.id,
+        annualSavings: linkedReport.annualSavings,
+        monthlySavings: linkedReport.result.monthlySavings,
+        savingsBand: linkedReport.result.savingsBand,
+        wantsCall: lead.wantsCall,
+        priceAlerts: lead.priceAlerts,
+      });
+      emailSent = emailResult.sent;
+    }
+
     return Response.json(
-      { ok: true as const },
+      { ok: true as const, emailSent },
       { status: 201, headers: NO_STORE_HEADERS },
     );
   } catch {

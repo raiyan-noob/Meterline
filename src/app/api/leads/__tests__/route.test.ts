@@ -4,6 +4,7 @@ vi.mock("server-only", () => ({}));
 
 const mockCheckRateLimit = vi.fn();
 const mockGetReportById = vi.fn();
+const mockSendReportLinkEmail = vi.fn();
 const mockInsert = vi.fn();
 const mockFrom = vi.fn(() => ({ insert: mockInsert }));
 
@@ -19,6 +20,10 @@ vi.mock("@/lib/server/rateLimit", async () => {
 
 vi.mock("@/lib/server/reports", () => ({
   getReportById: (...args: unknown[]) => mockGetReportById(...args),
+}));
+
+vi.mock("@/lib/server/email", () => ({
+  sendReportLinkEmail: (...args: unknown[]) => mockSendReportLinkEmail(...args),
 }));
 
 vi.mock("@/lib/server/supabase", () => ({
@@ -42,6 +47,7 @@ describe("POST /api/leads", () => {
   beforeEach(() => {
     mockCheckRateLimit.mockReset();
     mockGetReportById.mockReset();
+    mockSendReportLinkEmail.mockReset();
     mockInsert.mockReset();
     mockFrom.mockClear();
   });
@@ -98,10 +104,15 @@ describe("POST /api/leads", () => {
     expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it("inserts a normalized lead linked to an existing report and returns 201", async () => {
+  it("inserts a normalized lead linked to an existing report, emails the link, and returns 201", async () => {
     mockCheckRateLimit.mockResolvedValueOnce({ allowed: true });
-    mockGetReportById.mockResolvedValueOnce({ id: "Ab12Cd34Ef" });
+    mockGetReportById.mockResolvedValueOnce({
+      id: "Ab12Cd34Ef",
+      annualSavings: 14_400,
+      result: { monthlySavings: 1_200, savingsBand: "high" },
+    });
     mockInsert.mockResolvedValueOnce({ error: null });
+    mockSendReportLinkEmail.mockResolvedValueOnce({ sent: true });
 
     const res = await POST(
       makeRequest({
@@ -119,7 +130,7 @@ describe("POST /api/leads", () => {
 
     expect(res.status).toBe(201);
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(json).toEqual({ ok: true });
+    expect(json).toEqual({ ok: true, emailSent: true });
     expect(mockFrom).toHaveBeenCalledWith("leads");
     expect(mockInsert).toHaveBeenCalledWith({
       report_id: "Ab12Cd34Ef",
@@ -130,6 +141,38 @@ describe("POST /api/leads", () => {
       wants_call: true,
       price_alerts: false,
     });
+    expect(mockSendReportLinkEmail).toHaveBeenCalledWith({
+      to: "alex@acme.com",
+      reportId: "Ab12Cd34Ef",
+      annualSavings: 14_400,
+      monthlySavings: 1_200,
+      savingsBand: "high",
+      wantsCall: true,
+      priceAlerts: false,
+    });
+  });
+
+  it("still saves the lead and returns 201 when email delivery fails", async () => {
+    mockCheckRateLimit.mockResolvedValueOnce({ allowed: true });
+    mockGetReportById.mockResolvedValueOnce({
+      id: "Ab12Cd34Ef",
+      annualSavings: 1_200,
+      result: { monthlySavings: 100, savingsBand: "normal" },
+    });
+    mockInsert.mockResolvedValueOnce({ error: null });
+    mockSendReportLinkEmail.mockResolvedValueOnce({
+      sent: false,
+      reason: "Email delivery temporarily failed.",
+    });
+
+    const res = await POST(
+      makeRequest({ email: "alex@acme.com", reportId: "Ab12Cd34Ef" }),
+    );
+    const json = await res.json();
+
+    expect(res.status).toBe(201);
+    expect(json).toEqual({ ok: true, emailSent: false });
+    expect(mockInsert).toHaveBeenCalledTimes(1);
   });
 
   it("returns a safe 500 error without leaking DB internals on insert failure", async () => {
