@@ -13,7 +13,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typ
 
 ## Automated test suite
 
-Current status: **19 test files, 78 passing tests**.
+Current status: **20 test files, 81 passing tests**.
 
 ### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
 
@@ -46,5 +46,6 @@ Current status: **19 test files, 78 passing tests**.
 | 15 | `src/lib/intake/__tests__/prompt.test.ts` | 2 | Verifies `buildIntakeSystemPrompt()` injects every `MODEL_CATALOG` ID and enum with no leftover placeholders, and `INTAKE_RESPONSE_JSON_SCHEMA` stays in sync with catalog/Zod enums | passing |
 | 16 | `src/lib/intake/__tests__/toWorkload.test.ts` | 3 | Maps validated `IntakeLine[]` into editable workload lines, filling fallback catalog model + `"modelId"` inferred marker when `modelId` is `null` | passing |
 | 17 | `src/lib/server/__tests__/helpers.test.ts` | 3 | Client IP header precedence & length sanitization, `$5/day` hard LLM spend-cap clamping, and positive integer env parsing | passing |
-| 18 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
-| 19 | `src/app/api/reports/__tests__/route.test.ts` | 4 | Validates workload & catalog model IDs (`400`), enforces hourly IP rate limit (`429`/`503`), proves authoritative server-side `calculate()` recompute ignoring tampered fields (`201 { id }`), and hides DB error internals (`500`) | passing |
+| 18 | `src/lib/server/__tests__/reports.test.ts` | 3 | Validates report ID format guard, proves `getReportById()` queries only `reports` (never `leads`), and handles missing rows as `null` | passing |
+| 19 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
+| 20 | `src/app/api/reports/__tests__/route.test.ts` | 4 | Validates workload & catalog model IDs (`400`), enforces hourly IP rate limit (`429`/`503`), proves authoritative server-side `calculate()` recompute ignoring tampered fields (`201 { id }`), and hides DB error internals (`500`) | passing |
