@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeadlineStats } from "@/components/report/HeadlineStats";
+import { LineBreakdown } from "@/components/report/LineBreakdown";
 import { getReportById } from "@/lib/server/reports";
 
 function ReportLoadingShell() {
@@ -13,6 +14,7 @@ function ReportLoadingShell() {
         <div className="skeleton h-28 w-full" />
         <div className="skeleton h-28 w-full" />
       </div>
+      <div className="skeleton h-64 w-full" />
     </div>
   );
 }
@@ -57,6 +59,8 @@ async function ReportContent({
       </header>
 
       <HeadlineStats result={report.result} />
+
+      <LineBreakdown lines={report.result.lines} />
     </div>
   );
 }
