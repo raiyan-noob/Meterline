@@ -13,7 +13,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typ
 
 ## Automated test suite
 
-Current status: **21 test files, 84 passing tests**.
+Current status: **22 test files, 89 passing tests**.
 
 ### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
 
@@ -50,3 +50,4 @@ Current status: **21 test files, 84 passing tests**.
 | 19 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
 | 20 | `src/app/api/reports/__tests__/route.test.ts` | 4 | Validates workload & catalog model IDs (`400`), enforces hourly IP rate limit (`429`/`503`), proves authoritative server-side `calculate()` recompute ignoring tampered fields (`201 { id }`), and hides DB error internals (`500`) | passing |
 | 21 | `src/app/r/[id]/__tests__/metadata.test.ts` | 3 | Verifies `/r/[id]` `generateMetadata` (Open Graph + `twitter:card=summary_large_image`, no shadowed `images`, `noindex` on missing IDs) and `1200×630` PNG `opengraph-image.tsx` responses | passing |
+| 22 | `src/app/api/leads/__tests__/route.test.ts` | 5 | Validates `/api/leads` Zod schema (`400`), silent honeypot suppression (`200`), hourly IP rate limit (`429`/`503`), normalized DB insert with verified `report_id` (`201`), and safe DB-error handling (`500`) | passing |

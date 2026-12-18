@@ -13,7 +13,7 @@ export default function Home() {
           </h1>
           <p className="text-base text-base-content/80 sm:text-lg">
             Describe your workload and get a sourced, line-by-line breakdown of
-            cheaper models, caching, batch, and routing savings. No login.
+            cheaper models, caching, batch, and routing savings.
           </p>
         </header>
 
