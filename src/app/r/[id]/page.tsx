@@ -1,11 +1,62 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeadlineStats } from "@/components/report/HeadlineStats";
 import { LeverChartSection } from "@/components/report/LeverChartSection";
 import { LineBreakdown } from "@/components/report/LineBreakdown";
 import { SavingsBandBanner } from "@/components/report/SavingsBandBanner";
+import { formatUsd } from "@/lib/format";
 import { getReportById } from "@/lib/server/reports";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/r/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const report = await getReportById(id);
+
+  if (!report) {
+    return {
+      title: "Report not found | Meterline",
+      description: "This Meterline LLM cost optimization report could not be found.",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const { result } = report;
+  const lineCount = result.lines.length;
+  const pipelineLabel = lineCount === 1 ? "pipeline" : "pipelines";
+  const pct = Math.round(result.savingsPercent);
+
+  const title =
+    result.savingsBand === "efficient"
+      ? "Already lean LLM setup — Meterline Cost Report"
+      : `Save ${formatUsd(result.annualSavings)}/yr on LLM spend — Meterline Report`;
+
+  const description =
+    result.savingsBand === "efficient"
+      ? `Current spend ${formatUsd(result.currentMonthly)}/mo across ${lineCount} ${pipelineLabel}. Under $50/mo in self-serve savings at official ${report.pricingVersion} list prices.`
+      : `Cut LLM spend from ${formatUsd(result.currentMonthly)}/mo to ${formatUsd(result.optimisedMonthly)}/mo (-${pct}%) across ${lineCount} ${pipelineLabel}. Official prices checked ${report.pricingVersion}.`;
+
+  // Deliberately omit `images` on openGraph/twitter so Next.js wires the colocated
+  // `opengraph-image.tsx` for both Open Graph and Twitter summary_large_image cards.
+  return {
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: "Meterline",
+      url: `/r/${report.id}`,
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 function ReportLoadingShell() {
   return (
