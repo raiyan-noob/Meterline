@@ -50,14 +50,30 @@
 
 **Tomorrow:**
 - Build the report saving, sharing, and lead-capture flow: `POST /api/reports` with server-side `calculate()` recompute, public `/r/[id]` report page (strictly querying `reports`, never `leads`) with per-line breakdown, top-3 table, lazy-loaded Recharts lever chart, and savings-band messaging.
-- Add dynamic `opengraph-image.tsx` + `generateMetadata` + share buttons, wire `POST /api/leads` + Resend email delivery, deploy to Vercel, and begin real customer outreach/conversations.
+- Add dynamic `opengraph-image.tsx` + `generateMetadata` + share buttons, wire `POST /api/leads` + Resend email delivery.
 
 ## Day 3 — 2026-12-18
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+**Hours worked:** 3
+
+**Shipped today:**
+- Built `POST /api/reports` (`src/app/api/reports/route.ts`) with Zod + catalog-model validation, hourly per-IP rate limiting, unbiased 10-char base62 crypto IDs, and authoritative server-side `calculate()` recomputation persisted in Supabase `reports` (ignoring any client-supplied totals).
+- Built the public `/r/[id]` report page (`src/app/r/[id]/page.tsx` + `not-found.tsx`) backed by a React-`cache()`d `server-only` `getReportById()` helper that selects strictly from `public.reports` (never `leads`), rendering daisyUI `HeadlineStats`, honest `SavingsBandBanner` messaging (`high` `> $1k/mo` Meterline call CTA, `efficient` `< $50/mo` "already lean" + price-drop CTA, `normal`), lazy-loaded Recharts `LeverChartSection` with accessible text summary & 4-lever `<dl>`, `LineBreakdown` cards with apples-to-apples top-3 model comparison tables, and `ShareButtons` (Copy link, X, LinkedIn).
+- Added dynamic `1200×630` PNG Open Graph cards (`src/app/r/[id]/opengraph-image.tsx`) and `generateMetadata` (`openGraph` + `twitter:card=summary_large_image`) with `noindex` on missing IDs.
+- Built the post-results lead capture and email pipeline: shared `LeadInputSchema`, `POST /api/leads` (Zod validation, silent `website` honeypot drop, hourly IP rate limit, `report_id` FK verification, isolated `public.leads` insert), `sendReportLinkEmail()` via Resend (best-effort after insert so email errors never lose a saved lead), and the post-results `LeadCaptureForm` (`#lead-capture`) on `/r/[id]`.
+- Wired the complete end-to-end flow in `WorkloadForm` (**"See my savings"** → `POST /api/reports` → `router.push("/r/[id]")`) and expanded the automated test suite to **23 test files / 93 passing tests** (updating `TESTS.md`).
+
+**Learned:**
+- With Next.js 16 `cacheComponents: true`, keeping the dynamic `/r/[id]/page.tsx` synchronous and awaiting `params` inside a `<Suspense>` child preserves the prerenderable nav shell while letting `notFound()` render cleanly on missing report IDs.
+- In Next.js 16, passing `images` (even `undefined` or `[]`) inside `generateMetadata` overrides a colocated `opengraph-image.tsx`; omitting `images` lets Next.js wire the dynamic PNG automatically for both Open Graph and `twitter:card=summary_large_image`.
+- `next/dynamic` with `ssr: false` must sit inside a thin `"use client"` wrapper (`LeverChartLazy`) rather than a Server Component to both avoid Recharts SSR measurement warnings and properly code-split Recharts for Lighthouse.
+- Wrapping `getReportById()` in React `cache()` deduplicates the Supabase read across `generateMetadata` and `ReportContent` within the same request.
+
+**Stuck on:**
+- Three `/api/leads` route tests initially returned `400` on minimal `{ email }` payloads because Zod 4's `z.union([..., z.undefined()])` does not mark omitted object keys as optional; chaining `.optional().nullable()` fixed `LeadInputSchema` cleanly.
+- Verified `next/dynamic` + `ssr: false` placement against Next.js 16's lazy-loading docs before writing the Recharts wrapper so `next build` won't reject `ssr: false` inside a Server Component.
+
+**Tomorrow:**
+- Polish the landing page (copy + FAQ + labelled mocked social proof), audit loading/error/404/375 px mobile states, run mobile Lighthouse and security checks, and continue customer outreach/interviews (`CUSTOMER_CONVERSATIONS.md`).
 
 ## Day 4 — 2026-12-19
 **Hours worked:** X
