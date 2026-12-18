@@ -6,6 +6,7 @@ import { HeadlineStats } from "@/components/report/HeadlineStats";
 import { LeverChartSection } from "@/components/report/LeverChartSection";
 import { LineBreakdown } from "@/components/report/LineBreakdown";
 import { SavingsBandBanner } from "@/components/report/SavingsBandBanner";
+import { ShareButtons } from "@/components/report/ShareButtons";
 import { formatUsd } from "@/lib/format";
 import { getReportById } from "@/lib/server/reports";
 
@@ -91,9 +92,11 @@ async function ReportContent({
     timeZone: "UTC",
   });
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
+      <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="badge badge-primary badge-soft font-medium">
             LLM Cost Report
@@ -109,6 +112,15 @@ async function ReportContent({
           Generated {createdDate} (UTC) · Official list prices checked{" "}
           {report.pricingVersion} · Engine v{report.engineVersion}
         </p>
+        <div className="pt-1">
+          <ShareButtons
+            reportId={report.id}
+            annualSavings={report.result.annualSavings}
+            savingsPercent={report.result.savingsPercent}
+            savingsBand={report.result.savingsBand}
+            siteUrl={siteUrl}
+          />
+        </div>
       </header>
 
       <HeadlineStats result={report.result} />
