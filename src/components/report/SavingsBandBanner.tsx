@@ -8,11 +8,34 @@ interface SavingsBandBannerProps {
 export function SavingsBandBanner({ result }: SavingsBandBannerProps) {
   const {
     savingsBand,
+    currentMonthly,
     monthlySavings,
     annualSavings,
     optimisedMonthly,
     committedCapacity,
   } = result;
+
+  if (currentMonthly < 0.01) {
+    return (
+      <section
+        aria-label="Zero spend notice"
+        className="card bg-base-100 border border-base-300 shadow-sm"
+      >
+        <div className="card-body gap-2 p-5">
+          <span className="badge badge-ghost badge-sm w-fit">
+            No monthly spend entered
+          </span>
+          <h2 className="text-base sm:text-lg font-bold">
+            Add request volume to estimate real savings
+          </h2>
+          <p className="text-sm text-base-content/75">
+            This report was saved with zero monthly requests or zero tokens, so
+            there is no spend to optimize yet.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   if (savingsBand === "high") {
     const hasCommitted = committedCapacity.monthlySavings >= 1;

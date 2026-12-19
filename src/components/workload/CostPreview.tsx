@@ -99,7 +99,12 @@ export function CostPreview({ report }: CostPreviewProps) {
 
       <div className="card bg-base-100 border border-base-300 shadow-sm">
         <div className="card-body gap-2 p-4 text-sm">
-          {report.savingsBand === "efficient" ? (
+          {report.currentMonthly < 0.01 ? (
+            <p className="text-base-content/80">
+              Enter a monthly request volume and token counts above to estimate
+              your current spend and savings.
+            </p>
+          ) : report.savingsBand === "efficient" ? (
             <p className="text-base-content/80">
               Your setup is already efficient (under $50/month in self-serve
               savings). We won&apos;t invent savings that aren&apos;t there.

@@ -1,4 +1,4 @@
-import { MODEL_CATALOG, PRICING_VERSION } from "@/lib/pricing/catalog";
+import { MODEL_CATALOG } from "@/lib/pricing/catalog";
 import { PROVIDERS } from "@/lib/types";
 
 interface FaqItem {

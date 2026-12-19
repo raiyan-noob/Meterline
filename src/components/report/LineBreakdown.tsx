@@ -80,17 +80,17 @@ function LineCard({
   return (
     <article
       aria-label={`Workload line ${index + 1}: ${line.label}`}
-      className="card bg-base-100 border border-base-300 shadow-sm"
+      className="card bg-base-100 border border-base-300 shadow-sm min-w-0"
     >
-      <div className="card-body gap-5 p-5 sm:p-6">
+      <div className="card-body gap-5 p-4 sm:p-6 min-w-0">
         {/* Header & workload metadata */}
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-base-200 pb-3">
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="badge badge-neutral badge-sm font-mono">
                 #{index + 1}
               </span>
-              <h3 className="text-lg font-bold">{line.label}</h3>
+              <h3 className="text-lg font-bold break-words">{line.label}</h3>
             </div>
             <p className="text-xs text-base-content/70">
               {formatInt(line.requestsPerMonth)} req/mo ·{" "}
@@ -287,6 +287,19 @@ interface LineBreakdownProps {
 }
 
 export function LineBreakdown({ lines }: LineBreakdownProps) {
+  if (lines.length === 0) {
+    return (
+      <section
+        aria-label="Per-line workload breakdown"
+        className="card bg-base-100 border border-base-300 shadow-sm"
+      >
+        <div className="card-body p-6 text-center text-sm text-base-content/75">
+          No workload lines were included in this report.
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-label="Per-line workload breakdown" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">

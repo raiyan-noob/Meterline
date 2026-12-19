@@ -100,9 +100,9 @@ export function WorkloadLineCard({
   return (
     <section
       aria-label={`Workload line ${index + 1}`}
-      className="card bg-base-100 border border-base-300 shadow-sm"
+      className="card bg-base-100 border border-base-300 shadow-sm min-w-0"
     >
-      <div className="card-body gap-4 p-5 sm:p-6">
+      <div className="card-body gap-4 p-4 sm:p-6 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-base-200 pb-3">
           <div className="flex items-center gap-2">
             <span className="badge badge-neutral badge-sm font-mono">
@@ -126,7 +126,7 @@ export function WorkloadLineCard({
 
         {/* Row 1: Label, Provider, Model */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <fieldset className="fieldset">
+          <fieldset className="fieldset min-w-0">
             <label htmlFor={id("label")} className="fieldset-legend text-sm">
               Workload name
               <InferredBadge show={inferred.has("label")} />
@@ -145,7 +145,7 @@ export function WorkloadLineCard({
             <FieldError id={id("label-err")} message={errors.label} />
           </fieldset>
 
-          <fieldset className="fieldset">
+          <fieldset className="fieldset min-w-0">
             <label htmlFor={id("provider")} className="fieldset-legend text-sm">
               Current provider
             </label>
@@ -153,7 +153,7 @@ export function WorkloadLineCard({
               id={id("provider")}
               value={currentProvider}
               onChange={(e) => handleProviderChange(e.target.value as Provider)}
-              className="select w-full"
+              className="select w-full min-w-0"
             >
               {PROVIDERS.map((provider) => (
                 <option key={provider} value={provider}>
@@ -163,7 +163,7 @@ export function WorkloadLineCard({
             </select>
           </fieldset>
 
-          <fieldset className="fieldset">
+          <fieldset className="fieldset min-w-0">
             <label htmlFor={id("modelId")} className="fieldset-legend text-sm">
               Current model
               <InferredBadge show={inferred.has("modelId")} />
@@ -174,7 +174,7 @@ export function WorkloadLineCard({
               onChange={(e) => onChange(line.uid, { modelId: e.target.value })}
               aria-invalid={Boolean(errors.modelId)}
               aria-describedby={errors.modelId ? id("modelId-err") : undefined}
-              className={`select w-full ${errors.modelId ? "select-error" : ""}`}
+              className={`select w-full min-w-0 ${errors.modelId ? "select-error" : ""}`}
             >
               {providerModels.map((model) => (
                 <option key={model.id} value={model.id}>
@@ -371,7 +371,7 @@ export function WorkloadLineCard({
                   cachedPrefixShare: Number(e.target.value) / 100,
                 })
               }
-              className="range range-primary range-sm mt-1"
+              className="range range-primary range-sm w-full mt-1"
             />
             <p className="label text-xs text-base-content/70">
               System prompt or shared context reused across requests (for prompt caching).
@@ -403,7 +403,7 @@ export function WorkloadLineCard({
                   batchableShare: Number(e.target.value) / 100,
                 })
               }
-              className="range range-primary range-sm mt-1"
+              className="range range-primary range-sm w-full mt-1"
             />
             <p className="label text-xs text-base-content/70">
               Offline, nightly, or async traffic eligible for batch / off-peak pricing.
