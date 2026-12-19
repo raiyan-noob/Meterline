@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
-const SECURITY_HEADERS = [
+const BASE_SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "DENY" },
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
@@ -18,7 +17,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: SECURITY_HEADERS,
+        headers: BASE_SECURITY_HEADERS,
+      },
+      {
+        // Prevent clickjacking on all app pages except the embeddable widget route.
+        source: "/((?!embed).*)",
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
+      },
+      {
+        // Explicitly allow framing on `/embed` so bloggers can drop `<script src=".../embed.js">` anywhere.
+        source: "/embed",
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
       },
     ];
   },

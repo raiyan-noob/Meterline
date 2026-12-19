@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CostPreview } from "@/components/workload/CostPreview";
+import { CsvUsageImport } from "@/components/workload/CsvUsageImport";
 import { PlainEnglishIntake } from "@/components/workload/PlainEnglishIntake";
 import {
   WorkloadLineCard,
@@ -14,6 +15,7 @@ import {
   type EditableWorkloadLine,
 } from "@/hooks/useWorkload";
 import { calculate } from "@/lib/engine/calculate";
+import type { CsvImportSummary } from "@/lib/intake/csvImport";
 import {
   WorkloadLineSchema,
   WorkloadSchema,
@@ -111,6 +113,29 @@ export function WorkloadForm() {
     scrollToManualForm();
   }
 
+  function handleCsvImported(summary: CsvImportSummary) {
+    if (summary.lines.length === 0) return;
+
+    replaceLines(summary.lines);
+    setSubmitError(null);
+    const sourceLabel =
+      summary.source === "openai"
+        ? "OpenAI"
+        : summary.source === "anthropic"
+          ? "Anthropic"
+          : "CSV";
+    const noteParts = [
+      `Imported ${summary.rowCount} rows from ${sourceLabel} CSV (${summary.daySpan}-day span).`,
+      ...summary.warnings,
+    ];
+    setReviewState({
+      pending: true,
+      notes: noteParts.join(" "),
+      extractedCount: summary.lines.length,
+    });
+    scrollToManualForm();
+  }
+
   function handleConfirmReview() {
     if (hasErrors) return;
     setReviewState((prev) => (prev ? { ...prev, pending: false } : null));
@@ -180,6 +205,8 @@ export function WorkloadForm() {
         onExtracted={handleExtracted}
         onFocusManualForm={scrollToManualForm}
       />
+
+      <CsvUsageImport onImported={handleCsvImported} />
 
       <div ref={manualFormRef} className="space-y-5 scroll-mt-6">
         <div className="flex flex-wrap items-end justify-between gap-3">

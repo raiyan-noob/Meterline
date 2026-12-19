@@ -1,4 +1,5 @@
 import { AmbientBackdrop, BrandMark } from "@/components/AmbientBackdrop";
+import { EmbedSnippetCard } from "@/components/embed/EmbedSnippetCard";
 import { LandingFaq } from "@/components/landing/LandingFaq";
 import { SocialProof } from "@/components/landing/SocialProof";
 import { WorkloadForm } from "@/components/workload/WorkloadForm";
@@ -6,6 +7,8 @@ import { MODEL_CATALOG, PRICING_VERSION } from "@/lib/pricing/catalog";
 import { PROVIDERS } from "@/lib/types";
 
 export default function Home() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
   return (
     <main className="relative min-h-screen px-4 py-6 sm:py-10">
       <AmbientBackdrop />
@@ -121,6 +124,8 @@ export default function Home() {
         <SocialProof />
 
         <LandingFaq />
+
+        <EmbedSnippetCard siteUrl={siteUrl} />
 
         <footer className="border-t border-base-300/80 pt-6 pb-4 flex flex-wrap items-center justify-between gap-3 text-xs text-base-content/75">
           <p>
