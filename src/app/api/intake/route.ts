@@ -10,10 +10,12 @@ import {
   getClientIp,
   readPositiveIntEnv,
 } from "@/lib/server/rateLimit";
+import { readBoundedJson } from "@/lib/server/request";
 
 const DEFAULT_INTAKE_MODEL = "gemini-3.5-flash-lite";
 const DEFAULT_RATE_LIMIT_PER_HOUR = 5;
 const INTAKE_TIMEOUT_MS = 8_000;
+const MAX_INTAKE_BODY_BYTES = 8 * 1024;
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" } as const;
@@ -59,13 +61,17 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    // 2. Parse body & length check (<= 2000 chars)
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return jsonError("Invalid request body. Expected JSON with a description.", 400);
+    // 2. Parse bounded JSON body & length check (<= 2000 chars)
+    const bodyResult = await readBoundedJson(request, MAX_INTAKE_BODY_BYTES);
+    if (!bodyResult.ok) {
+      return jsonError(
+        bodyResult.status === 413
+          ? "Request is too large. Please shorten your description."
+          : "Invalid request body. Expected JSON with a description.",
+        bodyResult.status,
+      );
     }
+    const body = bodyResult.data;
 
     const rawDescription =
       body && typeof body === "object" && "description" in body

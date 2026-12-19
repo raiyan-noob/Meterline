@@ -13,7 +13,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typ
 
 ## Automated test suite
 
-Current status: **23 test files, 93 passing tests**.
+Current status: **24 test files, 97 passing tests**.
 
 ### Cost engine (`src/lib/engine/__tests__/`) — 8 files, 38 tests
 
@@ -48,7 +48,8 @@ Current status: **23 test files, 93 passing tests**.
 | 17 | `src/lib/server/__tests__/helpers.test.ts` | 3 | Client IP header precedence & length sanitization, `$5/day` hard LLM spend-cap clamping, and positive integer env parsing | passing |
 | 18 | `src/lib/server/__tests__/reports.test.ts` | 3 | Validates report ID format guard, proves `getReportById()` queries only `reports` (never `leads`), and handles missing rows as `null` | passing |
 | 19 | `src/lib/server/__tests__/email.test.ts` | 3 | Verifies `sendReportLinkEmail()` skips safely when `RESEND_API_KEY` is missing, sends HTML+text report link via Resend, and never throws on API/network failures | passing |
-| 20 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
-| 21 | `src/app/api/reports/__tests__/route.test.ts` | 4 | Validates workload & catalog model IDs (`400`), enforces hourly IP rate limit (`429`/`503`), proves authoritative server-side `calculate()` recompute ignoring tampered fields (`201 { id }`), and hides DB error internals (`500`) | passing |
-| 22 | `src/app/r/[id]/__tests__/metadata.test.ts` | 3 | Verifies `/r/[id]` `generateMetadata` (Open Graph + `twitter:card=summary_large_image`, no shadowed `images`, `noindex` on missing IDs) and `1200×630` PNG `opengraph-image.tsx` responses | passing |
-| 23 | `src/app/api/leads/__tests__/route.test.ts` | 6 | Validates `/api/leads` Zod schema (`400`), silent honeypot suppression (`200`), hourly IP rate limit (`429`/`503`), normalized DB insert + Resend email (`201`), resilient `201` when email fails, and safe DB-error handling (`500`) | passing |
+| 20 | `src/lib/server/__tests__/request.test.ts` | 4 | Enforces API JSON body byte limits (`413` on oversized `Content-Length` or streamed payloads) and safe `400` rejection on malformed JSON | passing |
+| 21 | `src/app/api/intake/__tests__/route.test.ts` | 6 | Enforces `/api/intake` gate order (kill switch → length cap → rate limit → budget reserve → Gemini JSON schema + 8 s abort timeout → Zod validation) and safe error messages | passing |
+| 22 | `src/app/api/reports/__tests__/route.test.ts` | 4 | Validates workload & catalog model IDs (`400`), enforces hourly IP rate limit (`429`/`503`), proves authoritative server-side `calculate()` recompute ignoring tampered fields (`201 { id }`), and hides DB error internals (`500`) | passing |
+| 23 | `src/app/r/[id]/__tests__/metadata.test.ts` | 3 | Verifies `/r/[id]` `generateMetadata` (Open Graph + `twitter:card=summary_large_image`, no shadowed `images`, `noindex` on missing IDs) and `1200×630` PNG `opengraph-image.tsx` responses | passing |
+| 24 | `src/app/api/leads/__tests__/route.test.ts` | 6 | Validates `/api/leads` Zod schema (`400`), silent honeypot suppression (`200`), hourly IP rate limit (`429`/`503`), normalized DB insert + Resend email (`201`), resilient `201` when email fails, and safe DB-error handling (`500`) | passing |

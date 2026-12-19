@@ -7,9 +7,11 @@ import {
   getClientIp,
   readPositiveIntEnv,
 } from "@/lib/server/rateLimit";
+import { readBoundedJson } from "@/lib/server/request";
 import { getSupabaseAdmin } from "@/lib/server/supabase";
 
 const DEFAULT_REPORTS_RATE_LIMIT_PER_HOUR = 30;
+const MAX_REPORTS_BODY_BYTES = 32 * 1024;
 const BASE62_ALPHABET =
   "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const REPORT_ID_LENGTH = 10;
@@ -52,15 +54,13 @@ function jsonError(error: string, status: number): Response {
 
 export async function POST(request: Request): Promise<Response> {
   try {
-    // 1. Parse JSON body & validate workload with Zod
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return jsonError("Invalid JSON request body.", 400);
+    // 1. Parse bounded JSON body & validate workload with Zod
+    const bodyResult = await readBoundedJson(request, MAX_REPORTS_BODY_BYTES);
+    if (!bodyResult.ok) {
+      return jsonError(bodyResult.error, bodyResult.status);
     }
 
-    const parsed = ValidatedWorkloadSchema.safeParse(body);
+    const parsed = ValidatedWorkloadSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return jsonError(
         "Workload validation failed. Check your lines, token counts, and selected models.",

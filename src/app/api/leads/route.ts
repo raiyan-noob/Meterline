@@ -6,9 +6,11 @@ import {
   readPositiveIntEnv,
 } from "@/lib/server/rateLimit";
 import { getReportById, type SavedReport } from "@/lib/server/reports";
+import { readBoundedJson } from "@/lib/server/request";
 import { getSupabaseAdmin } from "@/lib/server/supabase";
 
 const DEFAULT_LEADS_RATE_LIMIT_PER_HOUR = 10;
+const MAX_LEADS_BODY_BYTES = 4 * 1024;
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" } as const;
 
 function jsonError(error: string, status: number): Response {
@@ -20,16 +22,14 @@ function jsonError(error: string, status: number): Response {
 
 export async function POST(request: Request): Promise<Response> {
   try {
-    // 1. Parse JSON body
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return jsonError("Invalid request body.", 400);
+    // 1. Parse bounded JSON body
+    const bodyResult = await readBoundedJson(request, MAX_LEADS_BODY_BYTES);
+    if (!bodyResult.ok) {
+      return jsonError(bodyResult.error, bodyResult.status);
     }
 
     // 2. Validate lead fields with Zod
-    const parsed = LeadInputSchema.safeParse(body);
+    const parsed = LeadInputSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       const message =
