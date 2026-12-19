@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CostPreview } from "@/components/workload/CostPreview";
 import { PlainEnglishIntake } from "@/components/workload/PlainEnglishIntake";
@@ -63,8 +63,21 @@ export function WorkloadForm() {
     useWorkload();
   const [reviewState, setReviewState] = useState<ReviewState | null>(null);
   const [submittingReport, setSubmittingReport] = useState(false);
+  const [isNavigating, startNavigation] = useTransition();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const manualFormRef = useRef<HTMLDivElement | null>(null);
+
+  const isGeneratingReport = submittingReport || isNavigating;
+
+  useEffect(() => {
+    function handlePageShow(event: PageTransitionEvent) {
+      if (event.persisted) {
+        setSubmittingReport(false);
+      }
+    }
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
   const errorsByUid = new Map<string, LineFieldErrors>(
     lines.map((line) => [line.uid, validateLine(line)]),
@@ -115,7 +128,7 @@ export function WorkloadForm() {
   }
 
   async function handleCreateReport() {
-    if (submittingReport || hasErrors || !parsedWorkload?.success) return;
+    if (isGeneratingReport || hasErrors || !parsedWorkload?.success) return;
 
     setSubmittingReport(true);
     setSubmitError(null);
@@ -140,15 +153,18 @@ export function WorkloadForm() {
             ? payload.error
             : "Could not save your report right now. Please try again.";
         setSubmitError(message);
-        setSubmittingReport(false);
         return;
       }
 
-      router.push(`/r/${encodeURIComponent(payload.id)}`);
+      const targetUrl = `/r/${encodeURIComponent(payload.id)}`;
+      startNavigation(() => {
+        router.push(targetUrl);
+      });
     } catch {
       setSubmitError(
         "Network error while generating your report. Please try again.",
       );
+    } finally {
       setSubmittingReport(false);
     }
   }
@@ -306,12 +322,12 @@ export function WorkloadForm() {
                     type="button"
                     className="btn btn-primary meterline-cta shrink-0"
                     onClick={handleCreateReport}
-                    disabled={hasErrors || submittingReport || !parsedWorkload?.success}
+                    disabled={hasErrors || isGeneratingReport || !parsedWorkload?.success}
                   >
-                    {submittingReport && (
+                    {isGeneratingReport && (
                       <span className="loading loading-spinner loading-xs" />
                     )}
-                    {submittingReport
+                    {isGeneratingReport
                       ? "Generating report..."
                       : "See my savings"}
                   </button>
