@@ -62,7 +62,7 @@ You can also opt into model price-drop email alerts or embed the calculator in y
 
 **6/6**
 Try it free (no login, instant shareable report + OG card):
-👉 `[YOUR_VERCEL_URL]`
+👉 https://meterline-sand.vercel.app
 
 Open-source & built in public with full pricing sources, model tier notes, and prompt failure logs in the repo:
 `https://github.com/raiyan-noob/Meterline`

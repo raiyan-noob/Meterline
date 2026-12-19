@@ -3,7 +3,7 @@
 > TODO (Day 5): 2–3 sentences on what you built and who it's for.
 > Draft: Meterline tells engineering leads at seed-to-Series-B startups exactly how much they're overspending on LLM APIs. Describe your workload in plain English and get a sourced, line-by-line breakdown of cheaper models, caching, batch and routing savings. No login.
 
-**Live:** https://TODO.vercel.app · **Demo video:** TODO (Loom link)
+**Live:** https://meterline-sand.vercel.app · **Demo video:** TODO (Loom link)
 
 ## Screenshots
 
