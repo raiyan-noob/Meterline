@@ -251,7 +251,7 @@ function LineCard({
                         </td>
                         <td>
                           <span
-                            className={`badge badge-soft badge-xs capitalize ${TIER_BADGE_CLASSES[option.tier]}`}
+                            className={`badge badge-xs capitalize ${TIER_BADGE_CLASSES[option.tier]}`}
                           >
                             {option.tier}
                           </span>

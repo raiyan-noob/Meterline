@@ -98,7 +98,7 @@ export function ShareButtons({
         href={xHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share this report on X (opens in a new tab)"
+        aria-label="Share on X (opens in a new tab)"
         className="btn btn-outline btn-sm bg-base-100/75 hover:bg-base-100 transition-transform hover:-translate-y-0.5"
       >
         Share on X
@@ -108,7 +108,7 @@ export function ShareButtons({
         href={linkedInHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share this report on LinkedIn (opens in a new tab)"
+        aria-label="Share on LinkedIn (opens in a new tab)"
         className="btn btn-outline btn-sm bg-base-100/75 hover:bg-base-100 transition-transform hover:-translate-y-0.5"
       >
         Share on LinkedIn

@@ -89,7 +89,7 @@ export function PlainEnglishIntake({
               Optional shortcut: paste a rough summary and we&apos;ll pre-fill the form for you to review.
             </p>
           </div>
-          <span className="badge badge-soft badge-primary badge-sm">
+          <span className="badge badge-primary badge-sm font-medium">
             AI-assisted · review before calculating
           </span>
         </div>

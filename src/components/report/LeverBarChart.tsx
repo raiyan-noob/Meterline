@@ -48,10 +48,15 @@ interface LeverBarChartProps {
 
 export function LeverBarChart({ data }: LeverBarChartProps) {
   return (
-    <div className="h-64 w-full min-w-0" aria-hidden="true">
+    <div
+      className="h-64 w-full min-w-0"
+      role="img"
+      aria-label="Bar chart of monthly savings by optimisation lever"
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={[...data]}
+          accessibilityLayer={false}
           margin={{ top: 12, right: 16, left: 4, bottom: 8 }}
         >
           <CartesianGrid

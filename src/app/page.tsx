@@ -16,7 +16,7 @@ export default function Home() {
       <div className="max-w-4xl mx-auto space-y-12">
         <nav
           aria-label="Primary navigation"
-          className="meterline-surface sticky top-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-base-300/80 px-4 py-3 shadow-sm"
+          className="meterline-surface backdrop-blur-md sticky top-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-base-300/80 px-4 py-3 shadow-sm"
         >
           <a
             href="#top"
@@ -56,7 +56,7 @@ export default function Home() {
           id="top"
           className="text-center max-w-2xl mx-auto space-y-5 pt-4 sm:pt-6"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-base-100/85 px-3.5 py-1.5 text-xs font-medium text-base-content shadow-xs backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-base-100/90 px-3.5 py-1.5 text-xs font-medium text-base-content shadow-xs">
             <span
               aria-hidden="true"
               className="h-2 w-2 rounded-full bg-success"
@@ -102,16 +102,16 @@ export default function Home() {
             aria-label="Catalog highlights"
             className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs text-base-content/75"
           >
-            <li className="rounded-full border border-base-300/80 bg-base-100/75 px-3 py-1 backdrop-blur-sm transition-colors hover:border-primary/40">
+            <li className="rounded-full border border-base-300/80 bg-base-100/90 px-3 py-1 transition-colors hover:border-primary/40">
               {MODEL_CATALOG.length} verified models
             </li>
-            <li className="rounded-full border border-base-300/80 bg-base-100/75 px-3 py-1 backdrop-blur-sm transition-colors hover:border-primary/40">
+            <li className="rounded-full border border-base-300/80 bg-base-100/90 px-3 py-1 transition-colors hover:border-primary/40">
               {PROVIDERS.length} providers
             </li>
-            <li className="rounded-full border border-base-300/80 bg-base-100/75 px-3 py-1 backdrop-blur-sm transition-colors hover:border-primary/40">
+            <li className="rounded-full border border-base-300/80 bg-base-100/90 px-3 py-1 transition-colors hover:border-primary/40">
               Prices checked {PRICING_VERSION}
             </li>
-            <li className="rounded-full border border-base-300/80 bg-base-100/75 px-3 py-1 backdrop-blur-sm transition-colors hover:border-primary/40">
+            <li className="rounded-full border border-base-300/80 bg-base-100/90 px-3 py-1 transition-colors hover:border-primary/40">
               No login required
             </li>
           </ul>

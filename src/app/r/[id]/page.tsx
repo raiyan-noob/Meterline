@@ -100,7 +100,7 @@ async function ReportContent({
     <div className="space-y-8">
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="badge badge-primary badge-soft font-medium">
+          <span className="badge badge-primary font-medium">
             LLM Cost Report
           </span>
           <span className="badge badge-ghost badge-sm font-mono">

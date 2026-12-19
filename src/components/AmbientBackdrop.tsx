@@ -5,9 +5,9 @@ export function AmbientBackdrop() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-base-200"
     >
       <div className="meterline-grid absolute inset-0 opacity-75" />
-      <div className="meterline-orb-primary absolute -top-32 -left-24 h-[28rem] w-[28rem] rounded-full blur-3xl" />
-      <div className="meterline-orb-accent absolute top-1/3 -right-28 h-[26rem] w-[26rem] rounded-full blur-3xl" />
-      <div className="meterline-orb-primary absolute -bottom-40 left-1/3 h-[24rem] w-[24rem] rounded-full blur-3xl opacity-60" />
+      <div className="meterline-orb-primary absolute -top-32 -left-24 h-[32rem] w-[32rem] rounded-full" />
+      <div className="meterline-orb-accent absolute top-1/3 -right-28 h-[30rem] w-[30rem] rounded-full" />
+      <div className="meterline-orb-primary absolute -bottom-40 left-1/3 h-[28rem] w-[28rem] rounded-full opacity-60" />
     </div>
   );
 }
