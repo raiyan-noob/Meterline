@@ -112,6 +112,7 @@ export async function POST(request: Request): Promise<Response> {
     });
     if (!rateLimit.allowed) {
       if (rateLimit.error) {
+        console.error("[intake] rate-limit check failed");
         return jsonError(
           "AI intake is temporarily unavailable. Please use the manual workload form below.",
           503,
@@ -179,11 +180,13 @@ export async function POST(request: Request): Promise<Response> {
       });
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") {
+        console.error("[intake] upstream timeout after 8000ms");
         return jsonError(
           "AI intake timed out. Please try again or use the manual workload form below.",
           504,
         );
       }
+      console.error("[intake] upstream network error");
       return jsonError(
         "AI intake is temporarily unavailable. Please use the manual workload form below.",
         502,
@@ -193,6 +196,7 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     if (!llmResponse.ok) {
+      console.error(`[intake] upstream HTTP ${llmResponse.status}`);
       return jsonError(
         "AI intake is temporarily unavailable. Please use the manual workload form below.",
         502,
