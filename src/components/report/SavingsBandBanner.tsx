@@ -77,7 +77,7 @@ export function SavingsBandBanner({ result }: SavingsBandBannerProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#lead-capture" className="btn btn-primary">
+            <a href="#lead-capture" className="btn btn-primary meterline-cta">
               Talk to Meterline about committed capacity
             </a>
             <span className="text-xs text-base-content/70">

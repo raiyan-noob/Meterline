@@ -50,7 +50,7 @@ export function LeverChartSection({
   return (
     <section
       aria-labelledby="lever-chart-heading"
-      className="card bg-base-100 border border-base-300 shadow-sm"
+      className="card meterline-surface border border-base-300/80 shadow-sm"
     >
       <div className="card-body gap-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -78,13 +78,13 @@ export function LeverChartSection({
             {data.map((item) => (
               <div
                 key={item.key}
-                className="rounded-box bg-base-200/60 px-3 py-2 space-y-0.5"
+                className="rounded-box bg-base-200/65 border border-transparent px-3 py-2 space-y-0.5 transition-colors hover:border-primary/30 hover:bg-base-200"
               >
-                <dt className="text-xs text-base-content/70">{item.label}</dt>
+                <dt className="text-xs text-base-content/75">{item.label}</dt>
                 <dd className="font-mono text-sm font-semibold">
                   {formatUsd(item.savings)}/mo
                   {item.savings >= 0.01 && (
-                    <span className="text-xs font-normal text-base-content/60 ml-1">
+                    <span className="text-xs font-normal text-base-content/75 ml-1">
                       ({item.sharePct}%)
                     </span>
                   )}

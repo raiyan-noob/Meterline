@@ -79,7 +79,7 @@ export function PlainEnglishIntake({
   return (
     <section
       aria-label="Plain-English workload intake"
-      className="card bg-base-100 border border-base-300 shadow-sm"
+      className="card meterline-surface border border-base-300/80 shadow-sm hover:border-primary/35"
     >
       <form onSubmit={handleSubmit} className="card-body gap-3 p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -106,7 +106,7 @@ export function PlainEnglishIntake({
                   ? "text-error font-semibold"
                   : nearLimit
                     ? "text-warning"
-                    : "text-base-content/60"
+                    : "text-base-content/75"
               }`}
             >
               {charCount.toLocaleString()} /{" "}
@@ -149,12 +149,12 @@ export function PlainEnglishIntake({
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-base-content/60">
+          <p className="text-xs text-base-content/75">
             No costs are calculated by AI — deterministic pricing runs only after you review the fields below.
           </p>
           <button
             type="submit"
-            className="btn btn-primary btn-sm"
+            className="btn btn-primary btn-sm meterline-cta"
             disabled={loading || !trimmed || isOverLimit}
           >
             {loading && <span className="loading loading-spinner loading-xs" />}

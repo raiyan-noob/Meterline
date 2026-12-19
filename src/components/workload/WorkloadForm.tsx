@@ -245,7 +245,7 @@ export function WorkloadForm() {
           >
             + Add workload line
           </button>
-          <span className="text-xs text-base-content/60">
+          <span className="text-xs text-base-content/75">
             {lines.length} / {MAX_WORKLOAD_LINES} lines
           </span>
         </div>
@@ -266,7 +266,7 @@ export function WorkloadForm() {
               </div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary meterline-cta"
                 onClick={handleConfirmReview}
                 disabled={hasErrors}
               >
@@ -280,7 +280,7 @@ export function WorkloadForm() {
 
             <section
               aria-label="Generate full report"
-              className="card bg-base-100 border border-primary/35 shadow-sm"
+              className="card meterline-surface border border-primary/40 shadow-sm hover:border-primary/60 hover:shadow-md"
             >
               <div className="card-body gap-3 p-5">
                 {submitError && (
@@ -304,7 +304,7 @@ export function WorkloadForm() {
                   </div>
                   <button
                     type="button"
-                    className="btn btn-primary shrink-0"
+                    className="btn btn-primary meterline-cta shrink-0"
                     onClick={handleCreateReport}
                     disabled={hasErrors || submittingReport || !parsedWorkload?.success}
                   >

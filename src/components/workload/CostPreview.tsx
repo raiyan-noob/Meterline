@@ -54,13 +54,13 @@ export function CostPreview({ report }: CostPreviewProps) {
         <h3 className="text-sm font-semibold uppercase tracking-wide text-base-content/70">
           Instant estimate
         </h3>
-        <span className="text-xs text-base-content/60">
+        <span className="text-xs text-base-content/75">
           Prices checked {report.pricingVersion}
         </span>
       </div>
 
-      <div className="stats stats-vertical sm:stats-horizontal w-full bg-base-100 border border-base-300 shadow-sm">
-        <div className="stat">
+      <div className="stats stats-vertical sm:stats-horizontal w-full meterline-surface border border-base-300/80 shadow-sm">
+        <div className="stat transition-colors hover:bg-base-200/40">
           <div className="stat-title">Current monthly</div>
           <div className="stat-value text-2xl sm:text-3xl">
             {formatUsd(report.currentMonthly)}
@@ -72,7 +72,7 @@ export function CostPreview({ report }: CostPreviewProps) {
           </div>
         </div>
 
-        <div className="stat">
+        <div className="stat transition-colors hover:bg-base-200/40">
           <div className="stat-title">Optimised monthly</div>
           <div className="stat-value text-2xl sm:text-3xl">
             {formatUsd(report.optimisedMonthly)}
@@ -82,7 +82,7 @@ export function CostPreview({ report }: CostPreviewProps) {
           </div>
         </div>
 
-        <div className="stat">
+        <div className="stat transition-colors hover:bg-base-200/40">
           <div className="stat-title">Est. annual savings</div>
           <div
             className={`stat-value text-2xl sm:text-3xl ${
@@ -97,7 +97,7 @@ export function CostPreview({ report }: CostPreviewProps) {
         </div>
       </div>
 
-      <div className="card bg-base-100 border border-base-300 shadow-sm">
+      <div className="card meterline-surface border border-base-300/80 shadow-sm">
         <div className="card-body gap-2 p-4 text-sm">
           {report.currentMonthly < 0.01 ? (
             <p className="text-base-content/80">

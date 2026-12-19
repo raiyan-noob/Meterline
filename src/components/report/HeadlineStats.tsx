@@ -11,8 +11,8 @@ export function HeadlineStats({ result }: HeadlineStatsProps) {
 
   return (
     <section aria-label="Headline cost savings" className="space-y-3">
-      <div className="stats stats-vertical md:stats-horizontal w-full bg-base-100 border border-base-300 shadow-sm">
-        <div className="stat">
+      <div className="stats stats-vertical md:stats-horizontal w-full meterline-surface border border-base-300/80 shadow-sm">
+        <div className="stat transition-colors hover:bg-base-200/40">
           <div className="stat-title">Current monthly spend</div>
           <div className="stat-value text-3xl sm:text-4xl">
             {formatUsd(result.currentMonthly)}
@@ -23,7 +23,7 @@ export function HeadlineStats({ result }: HeadlineStatsProps) {
           </div>
         </div>
 
-        <div className="stat">
+        <div className="stat transition-colors hover:bg-base-200/40">
           <div className="stat-title">Optimised monthly spend</div>
           <div className="stat-value text-3xl sm:text-4xl">
             {formatUsd(result.optimisedMonthly)}
@@ -35,7 +35,7 @@ export function HeadlineStats({ result }: HeadlineStatsProps) {
           </div>
         </div>
 
-        <div className="stat">
+        <div className="stat transition-colors hover:bg-base-200/40">
           <div className="stat-title">Estimated annual savings</div>
           <div
             className={`stat-value text-3xl sm:text-4xl ${

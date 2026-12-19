@@ -100,7 +100,7 @@ export function WorkloadLineCard({
   return (
     <section
       aria-label={`Workload line ${index + 1}`}
-      className="card bg-base-100 border border-base-300 shadow-sm min-w-0"
+      className="card meterline-surface border border-base-300/80 shadow-sm hover:border-primary/30 min-w-0"
     >
       <div className="card-body gap-4 p-4 sm:p-6 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-base-200 pb-3">

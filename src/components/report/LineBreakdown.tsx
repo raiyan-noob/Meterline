@@ -80,7 +80,7 @@ function LineCard({
   return (
     <article
       aria-label={`Workload line ${index + 1}: ${line.label}`}
-      className="card bg-base-100 border border-base-300 shadow-sm min-w-0"
+      className="card meterline-surface meterline-surface-hover border border-base-300/80 shadow-sm min-w-0"
     >
       <div className="card-body gap-5 p-4 sm:p-6 min-w-0">
         {/* Header & workload metadata */}
@@ -113,40 +113,40 @@ function LineCard({
 
         {/* Current -> Recommended -> Savings */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div className="rounded-box bg-base-200/70 p-3.5 space-y-1">
-            <p className="text-xs uppercase tracking-wide text-base-content/60 font-medium">
+          <div className="rounded-box bg-base-200/70 p-3.5 space-y-1 transition-colors hover:bg-base-200">
+            <p className="text-xs uppercase tracking-wide text-base-content/75 font-medium">
               Current setup
             </p>
             <p className="font-semibold leading-snug">
               {currentModel.displayName}
             </p>
-            <p className="text-xs text-base-content/70">
+            <p className="text-xs text-base-content/75">
               {PROVIDER_LABELS[currentModel.provider]}
             </p>
             <p className="font-mono text-lg font-bold pt-1">
               {formatUsd(item.baselineCost.total)}
-              <span className="text-xs font-normal text-base-content/60">
+              <span className="text-xs font-normal text-base-content/75">
                 /mo
               </span>
             </p>
           </div>
 
-          <div className="rounded-box bg-base-200/70 p-3.5 space-y-1">
-            <p className="text-xs uppercase tracking-wide text-base-content/60 font-medium">
+          <div className="rounded-box bg-base-200/70 p-3.5 space-y-1 transition-colors hover:bg-base-200">
+            <p className="text-xs uppercase tracking-wide text-base-content/75 font-medium">
               Recommendation
             </p>
             <p className="font-semibold leading-snug">{recommendedTitle}</p>
-            <p className="text-xs text-base-content/70">{recommendedSub}</p>
+            <p className="text-xs text-base-content/75">{recommendedSub}</p>
             <p className="font-mono text-lg font-bold pt-1">
               {formatUsd(item.optimisedCost.total)}
-              <span className="text-xs font-normal text-base-content/60">
+              <span className="text-xs font-normal text-base-content/75">
                 /mo
               </span>
             </p>
           </div>
 
-          <div className="rounded-box bg-base-200/70 p-3.5 space-y-1">
-            <p className="text-xs uppercase tracking-wide text-base-content/60 font-medium">
+          <div className="rounded-box bg-base-200/70 p-3.5 space-y-1 transition-colors hover:bg-base-200">
+            <p className="text-xs uppercase tracking-wide text-base-content/75 font-medium">
               Estimated savings
             </p>
             <p
@@ -155,11 +155,11 @@ function LineCard({
               }`}
             >
               {formatUsd(item.monthlySavings)}
-              <span className="text-xs font-normal text-base-content/60">
+              <span className="text-xs font-normal text-base-content/75">
                 /mo
               </span>
             </p>
-            <p className="text-xs text-base-content/70">
+            <p className="text-xs text-base-content/75">
               {formatUsd(item.annualSavings)} / year
             </p>
           </div>
@@ -193,7 +193,7 @@ function LineCard({
               <h4 className="text-sm font-semibold">
                 Top {item.topOptions.length} eligible model options
               </h4>
-              <span className="text-xs text-base-content/60">
+              <span className="text-xs text-base-content/75">
                 List rates for this token mix (before caching &amp; batch)
               </span>
             </div>
@@ -220,7 +220,9 @@ function LineCard({
                     return (
                       <tr
                         key={option.modelId}
-                        className={isRecommended ? "bg-base-200/40" : undefined}
+                        className={`transition-colors hover:bg-base-200/60 ${
+                          isRecommended ? "bg-base-200/40" : ""
+                        }`}
                       >
                         <td>
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -243,7 +245,7 @@ function LineCard({
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-base-content/60">
+                          <div className="text-xs text-base-content/75">
                             {PROVIDER_LABELS[option.provider]}
                           </div>
                         </td>
@@ -263,7 +265,7 @@ function LineCard({
                               -{formatUsd(option.monthlySavings)}
                             </span>
                           ) : (
-                            <span className="text-base-content/60">$0</span>
+                            <span className="text-base-content/75">$0</span>
                           )}
                         </td>
                         <td className="text-xs text-base-content/80 min-w-48">
@@ -304,7 +306,7 @@ export function LineBreakdown({ lines }: LineBreakdownProps) {
     <section aria-label="Per-line workload breakdown" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl font-bold">Line-by-line breakdown</h2>
-        <span className="text-xs text-base-content/60">
+        <span className="text-xs text-base-content/75">
           {lines.length} {lines.length === 1 ? "pipeline" : "pipelines"} analyzed
         </span>
       </div>

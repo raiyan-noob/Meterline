@@ -113,7 +113,7 @@ export function LeadCaptureForm({
     <section
       id="lead-capture"
       aria-labelledby="lead-capture-heading"
-      className="card bg-base-100 border border-base-300 shadow-sm scroll-mt-8"
+      className="card meterline-surface border border-base-300/80 shadow-sm hover:border-primary/35 scroll-mt-24"
     >
       <div className="card-body gap-4 p-5 sm:p-6">
         <div className="space-y-1">
@@ -183,7 +183,7 @@ export function LeadCaptureForm({
 
               <fieldset className="fieldset">
                 <label htmlFor="lead-company" className="fieldset-legend text-sm">
-                  Company <span className="text-xs font-normal text-base-content/60">(optional)</span>
+                  Company <span className="text-xs font-normal text-base-content/75">(optional)</span>
                 </label>
                 <input
                   id="lead-company"
@@ -201,7 +201,7 @@ export function LeadCaptureForm({
 
               <fieldset className="fieldset">
                 <label htmlFor="lead-role" className="fieldset-legend text-sm">
-                  Role <span className="text-xs font-normal text-base-content/60">(optional)</span>
+                  Role <span className="text-xs font-normal text-base-content/75">(optional)</span>
                 </label>
                 <input
                   id="lead-role"
@@ -223,7 +223,7 @@ export function LeadCaptureForm({
                   className="fieldset-legend text-sm"
                 >
                   Total monthly LLM spend{" "}
-                  <span className="text-xs font-normal text-base-content/60">(optional)</span>
+                  <span className="text-xs font-normal text-base-content/75">(optional)</span>
                 </label>
                 <select
                   id="lead-spend-band"
@@ -279,13 +279,13 @@ export function LeadCaptureForm({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <p className="text-xs text-base-content/60">
+              <p className="text-xs text-base-content/75">
                 Stored privately — your email is never shown on this public
                 report link.
               </p>
               <button
                 type="submit"
-                className="btn btn-primary"
+                className="btn btn-primary meterline-cta"
                 disabled={submitting}
               >
                 {submitting && (

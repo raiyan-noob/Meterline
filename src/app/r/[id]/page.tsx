@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AmbientBackdrop, BrandMark } from "@/components/AmbientBackdrop";
 import { HeadlineStats } from "@/components/report/HeadlineStats";
 import { LeadCaptureForm } from "@/components/report/LeadCaptureForm";
 import { LeverChartSection } from "@/components/report/LeverChartSection";
@@ -145,16 +146,24 @@ async function ReportContent({
 
 export default function ReportPage({ params }: PageProps<"/r/[id]">) {
   return (
-    <main className="min-h-screen bg-base-200 px-4 py-8 sm:py-12">
+    <main className="relative min-h-screen px-4 py-6 sm:py-10">
+      <AmbientBackdrop />
+
       <div className="max-w-4xl mx-auto space-y-8">
         <nav
           aria-label="Report navigation"
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 pb-4"
+          className="meterline-surface sticky top-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-base-300/80 px-4 py-3 shadow-sm"
         >
-          <Link href="/" className="text-lg font-bold tracking-tight">
-            Meterline
+          <Link
+            href="/"
+            className="text-lg transition-opacity hover:opacity-85"
+          >
+            <BrandMark />
           </Link>
-          <Link href="/" className="btn btn-outline btn-sm">
+          <Link
+            href="/"
+            className="btn btn-outline btn-sm bg-base-100/75 hover:bg-base-100"
+          >
             Analyze another workload
           </Link>
         </nav>

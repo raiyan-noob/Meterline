@@ -52,9 +52,9 @@ export function LandingFaq() {
         {FAQ_ITEMS.map((item) => (
           <details
             key={item.question}
-            className="collapse collapse-arrow bg-base-100 border border-base-300 shadow-sm"
+            className="collapse collapse-arrow meterline-surface border border-base-300/80 shadow-sm hover:border-primary/40 open:border-primary/45 open:shadow-md"
           >
-            <summary className="collapse-title font-semibold text-sm sm:text-base">
+            <summary className="collapse-title font-semibold text-sm sm:text-base cursor-pointer">
               {item.question}
             </summary>
             <div className="collapse-content text-sm text-base-content/80 leading-relaxed">

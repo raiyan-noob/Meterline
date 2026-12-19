@@ -87,7 +87,9 @@ export function ShareButtons({
       <button
         type="button"
         onClick={handleCopy}
-        className={`btn btn-sm ${copied ? "btn-success" : "btn-outline"}`}
+        className={`btn btn-sm transition-transform hover:-translate-y-0.5 ${
+          copied ? "btn-success" : "btn-outline bg-base-100/75 hover:bg-base-100"
+        }`}
       >
         {copied ? "Link copied" : "Copy link"}
       </button>
@@ -97,7 +99,7 @@ export function ShareButtons({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share this report on X (opens in a new tab)"
-        className="btn btn-outline btn-sm"
+        className="btn btn-outline btn-sm bg-base-100/75 hover:bg-base-100 transition-transform hover:-translate-y-0.5"
       >
         Share on X
       </a>
@@ -107,7 +109,7 @@ export function ShareButtons({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share this report on LinkedIn (opens in a new tab)"
-        className="btn btn-outline btn-sm"
+        className="btn btn-outline btn-sm bg-base-100/75 hover:bg-base-100 transition-transform hover:-translate-y-0.5"
       >
         Share on LinkedIn
       </a>

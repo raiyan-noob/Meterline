@@ -7,3 +7,107 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes meterline-orb-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, 20px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-18px, 36px, 0) scale(0.96);
+  }
+}
+
+@keyframes meterline-orb-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-36px, -22px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(20px, -14px, 0) scale(0.97);
+  }
+}
+
+/* Subtle engineering dot grid over base canvas */
+.meterline-grid {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-base-content) 11%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.meterline-orb-primary {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--color-primary) 22%, transparent) 0%,
+    transparent 70%
+  );
+  animation: meterline-orb-a 22s ease-in-out infinite alternate;
+}
+
+.meterline-orb-accent {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--color-success) 18%, transparent) 0%,
+    transparent 70%
+  );
+  animation: meterline-orb-b 26s ease-in-out infinite alternate;
+}
+
+/* Reusable interactive polish utilities */
+.meterline-surface {
+  background-color: color-mix(in oklch, var(--color-base-100) 92%, transparent);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.meterline-surface-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, var(--color-primary) 35%, var(--color-base-300));
+  box-shadow: 0 10px 28px -12px color-mix(in oklch, var(--color-base-content) 22%, transparent);
+}
+
+.meterline-cta {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.meterline-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -6px color-mix(in oklch, var(--color-primary) 45%, transparent);
+}
+
+.meterline-cta:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .meterline-orb-primary,
+  .meterline-orb-accent {
+    animation: none;
+  }
+  .meterline-surface,
+  .meterline-surface-hover:hover,
+  .meterline-cta,
+  .meterline-cta:hover:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}

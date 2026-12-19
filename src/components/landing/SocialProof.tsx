@@ -28,13 +28,13 @@ export function SocialProof() {
         {MOCKED_QUOTES.map((item) => (
           <figure
             key={item.attribution}
-            className="card bg-base-100 border border-base-300 shadow-sm"
+            className="card meterline-surface meterline-surface-hover border border-base-300/80 shadow-sm"
           >
             <div className="card-body gap-3 p-5">
               <blockquote className="text-sm sm:text-base leading-relaxed text-base-content/90">
                 &ldquo;{item.quote}&rdquo;
               </blockquote>
-              <figcaption className="flex items-center justify-between gap-2 text-xs text-base-content/65">
+              <figcaption className="flex items-center justify-between gap-2 text-xs text-base-content/75">
                 <span>— {item.attribution}</span>
                 <span className="badge badge-ghost badge-xs">Mocked</span>
               </figcaption>
