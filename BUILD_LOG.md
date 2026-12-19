@@ -76,11 +76,28 @@
 - Polish the landing page (copy + FAQ + labelled mocked social proof), audit loading/error/404/375 px mobile states, run mobile Lighthouse and security checks, and continue customer outreach/interviews (`CUSTOMER_CONVERSATIONS.md`).
 
 ## Day 4 — 2026-12-19
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+**Hours worked:** 4
+
+**Shipped today:**
+- Built the complete landing page (`src/app/page.tsx`, `SocialProof.tsx`, `LandingFaq.tsx`) with sticky frosted navigation, primary **Find my savings →** CTA, explicitly badged mocked social proof, 5 factual native `<details>` FAQ items synced with `LANDING_COPY.md`, and an ambient pure-CSS dot-grid/drifting-orb backdrop (`AmbientBackdrop.tsx`, `globals.css`) with hover polish.
+- Added full loading, error, empty, and 404 states across the flow: root `not-found.tsx` and `error.tsx` (using Next.js 16 `retry()`), `/r/[id]/loading.tsx` and `/r/[id]/error.tsx`, wrapped `/r/[id]/not-found.tsx` in the page shell, handled zero-spend empty states (`currentMonthly < $0.01`), and hardened 375 px mobile responsiveness (`min-w-0`, full-width sliders, `break-words`).
+- Completed the security hardening pass: audited zero hardcoded secrets in `src/` and `import "server-only"` on all 7 server modules, added streaming byte-size limits (`readBoundedJson`: `8 KB` `/api/intake`, `32 KB` `/api/reports`, `4 KB` `/api/leads` returning `413`), and configured baseline HTTP security headers in `next.config.ts`.
+- Fixed two real UX issues caught in live testing: reset the **"Generating report..."** button cleanly on Back navigation using React `useTransition()` + `pageshow` listener (`WorkloadForm.tsx`), added secret-free `[intake]` server diagnostic logs, and added `data-scroll-behavior="smooth"` on `<html>` to clear a Next.js 16 dev warning.
+- Built 4 bonus features (keeping `/api/intake` as the sole LLM endpoint): client-side OpenAI & Anthropic usage CSV import (`csvImport.ts`, `CsvUsageImport.tsx` with 1-click sample CSV), embeddable `<script>` widget (`/embed`, `public/embed.js`, `EmbedSnippetCard.tsx`, iframe framing headers), pure price-change alert diff engine + Resend notifier (`priceAlerts.ts`, `POST /api/alerts/price-change` with Bearer secret & `dryRun`), and launch blog post + X thread (`docs/LAUNCH_POST.md`), expanding the test suite to **27 test files / 106 passing tests**.
+- Verified production `npm run build` (`/` & `/embed` static, `/r/[id]` Partial Prerendered), deployed live to Vercel (`https://meterline-sand.vercel.app`), verified live `POST /api/reports`, `Twitterbot` OG metadata, and `1200×630` PNG OG image (`68.9 KB`), and ran Mobile Lighthouse against the live URL — shipping targeted fixes for compositing (`blur-3xl` / per-card `backdrop-filter`), dark-mode `badge-soft badge-primary` contrast (`3.15:1`), Recharts `aria-hidden-focus`, and `ShareButtons` WCAG 2.5.3 `aria-label` mismatch.
+
+**Learned:**
+- Next.js 16 preserves mounted Client Component state across Back navigation / router cache, so leaving a submit flag `true` after `router.push()` permanently freezes the button until refresh; pairing `finally { setSubmitting(false) }` with `useTransition()` fixes it cleanly.
+- Running real Mobile Lighthouse on the deployed URL caught three subtle issues we would have missed visually: `blur-3xl` + per-card `backdrop-filter` inflated mobile TBT on `/`, daisyUI's `badge-soft badge-primary` drops to `3.15:1` contrast in dark mode, and Recharts v3 renders focusable SVG nodes inside `aria-hidden="true"`.
+- Scoping `X-Frame-Options: DENY` to `/((?!embed).*)` while setting `Content-Security-Policy: frame-ancestors *` on `/embed` keeps the main app clickjack-protected while letting bloggers embed the widget cleanly.
+
+**Stuck on:**
+- Hit a transient `"AI intake is temporarily unavailable"` error during manual browser testing; live diagnostics against Supabase and Gemini confirmed the exact prompt succeeded (`HTTP 200`, 3.0 s), pointing to a brief upstream Gemini 503 spike and prompting us to add secret-free `[intake]` status logging.
+- Initial Mobile Lighthouse on `/` scored Perf `71` (while `/r/[id]` scored Perf `93`, BP `100`) due to a 1.8 s mobile compositing block from animated `blur-3xl` layers; removing `blur-3xl` on already-soft radial gradients and restricting `backdrop-blur` to the sticky nav bar targets Perf ≥ 85 on re-measurement.
+
+**Tomorrow:**
+- Re-run Mobile Lighthouse on `https://meterline-sand.vercel.app/` and `/r/[id]` after Vercel finishes deploying commit `1bef300`, confirm `Perf ≥ 85 / A11y ≥ 90 / BP ≥ 90`, and save the scores + 3+ product screenshots in `docs/screenshots/` plus a 2–3 min demo video.
+- Finalize `README.md`, `ARCHITECTURE.md`, `TESTS.md`, `PROMPTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, `LANDING_COPY.md`, and write up all 3 real customer interviews in `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 5 — 2026-12-20
 **Hours worked:** X
